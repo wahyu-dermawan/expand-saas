@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  /* 60% Dominant — Calm Warm Stone */
+  --background: #F7F7F5;
+  --canvas: var(--background);
+
+  /* 30% Secondary — Quiet Neutral Structure */
+  --surface: #FFFFFF;
+  --cream: #FBFBF9;
+  --muted: #EFEFEA;
+  --border: #E2E3DC;
+  --border-soft: var(--border);
+  --border-strong: #CDD0C6;
+  --foreground: #18201C;
+  --ink: var(--foreground);
+  --muted-foreground: #525E57;
+  --ink-mid: var(--muted-foreground);
+  --subtle-foreground: #65716A;
+  --ink-light: var(--subtle-foreground);
+
+  /* 10% Accent — Deep Teal-Emerald (Actions & Active Nav Only) */
+  --primary: #0F766E;
+  --primary-hover: #0B5D57;
+  --primary-soft: #E6F4F1;
+  --primary-border: #B5DDD6;
+  --primary-foreground: #FFFFFF;
+
+  /* Semantic Status — Strictly Separate from Brand Accent */
+  --success: #15803D;
+  --success-soft: #E9F7EF;
+  --success-ink: #11622F;
+  --destructive: #C83E4D;
+  --destructive-soft: #FDEEEF;
+  --destructive-ink: #9F2A37;
+  --warning: #B45309;
+  --warning-soft: #FEF5E7;
+  --warning-ink: #8C3F06;
+  --info: #4338CA;
+  --info-soft: #EEF2FF;
+  --info-ink: #3730A3;
+
+  /* Overlay & Depth */
+  --scrim: rgba(24, 32, 28, 0.42);
+  --shadow-card: 0 1px 2px rgba(24, 32, 28, 0.04), 0 4px 12px rgba(24, 32, 28, 0.03);
+  --shadow-elevated: 0 8px 24px rgba(24, 32, 28, 0.12);
+
+  /* Legacy token aliases mapped to Nusantara Calm */
+  --rose: var(--primary);
+  --rose-mid: var(--primary-hover);
+  --rose-light: var(--primary-soft);
+  --rose-pale: var(--primary-soft);
+  --border-rose: var(--primary-border);
+  --sage: var(--success);
+  --sage-light: var(--success-soft);
+  --gold: var(--warning);
+  --gold-light: var(--warning-soft);
+  --lavender: var(--info);
+  --lavender-light: var(--info-soft);
+  --sky: #0369A1;
+  --sky-light: #E0F2FE;
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'DM Sans', 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  caret-color: var(--primary);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background-color: var(--primary-soft);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

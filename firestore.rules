@@ -1,0 +1,444 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file enforces strict schema, ownership, and
+// constant-time ACL validation for the Solo + Couple Expense SaaS.
+//
+// Collection: system/launchConfig (singleton doc)
+// Fields: server-managed launch seat counter & flags (client read-only)
+//
+// Collection: users
+// Document ID: {userId} (must match request.auth.uid)
+// Fields:
+//   - uid: string (required, immutable, == userId)
+//   - profile: map (required)
+//       - displayName: string (required, 0..80 chars)
+//       - email: string (required, 0..160 chars)
+//       - photoURL: string | null (optional, <= 500 chars)
+//       - locale: string (required, 'id' | 'en')
+//       - currency: string (required, 'IDR')
+//       - createdAt: number (required, immutable, > 0)
+//   - settings: map (required)
+//       - lastUsedPocketId: string (required, <= 128 chars)
+//       - hideAmounts: bool (required)
+//   - billing: map (server-only, forbidden on client create, immutable on client update)
+//   - couple: map (server-only, forbidden on client create, immutable on client update)
+//
+// Collection: couples
+// Document ID: {coupleId}
+// Fields:
+//   - memberUids: list<string> (server-only writes; readable by members)
+//
+// Collection: coupleInvites
+// Document ID: {code}
+// Fields: server-only (client read & write strictly denied)
+//
+// Collection: pockets
+// Document ID: {pocketId}
+// Fields:
+//   - id: string (optional, immutable if set, 1..128 chars)
+//   - ownerUid: string (required, immutable, == request.auth.uid on create)
+//   - coupleId: string | null (optional/nullable, <= 128 chars)
+//   - name: string (required, 1..60 chars)
+//   - color: string (required, <= 20 chars)
+//   - icon: string (required, <= 16 chars)
+//   - mode: string (required, 'wallet' | 'budget' | 'goal')
+//   - visibility: string (required, 'private' | 'readonly' | 'shared')
+//   - initialBalance: number (required)
+//   - monthlyBudget: number | null (required, >= 0 if number)
+//   - targetAmount: number | null (required, >= 0 if number)
+//   - archived: bool (required, false on create)
+//   - readableUids: list<string> (required, size 1..2, includes ownerUid)
+//   - writableUids: list<string> (required, size 1..2, subset of readableUids, includes ownerUid)
+//   - createdAt: number (required, immutable, > 0)
+//   - isLiquidSavings: bool | null (optional/nullable)
+//   - targetDate: string | null (optional/nullable, YYYY-MM-DD)
+//   - sinkingTemplateId: string | null (optional/nullable, enum)
+//
+// Subcollection: users/{userId}/private/{docId}
+// Document ID: 'paydayConfig' (strictly owner-only)
+// Fields:
+//   - sourcePocketId: string (required, <= 128 chars)
+//   - lastPaydayMonthKey: string | null (optional/nullable, YYYY-MM)
+//   - allocations: list<map> (required, size 1..8)
+//   - updatedAt: number (optional, > 0)
+//
+// Subcollection: users/{userId}/reflections/{txId}
+// Document ID: {txId} (strictly owner-only)
+// Fields:
+//   - txId: string (required, == txId, 1..128 chars)
+//   - tag: string (required, 'puas' | 'biasa' | 'impulsif')
+//   - updatedAt: number (required, > 0)
+//
+// Collection: transactions
+// Document ID: {txId}
+// Fields:
+//   - id: string (optional, immutable if set, 1..128 chars)
+//   - pocketId: string (required, 1..128 chars)
+//   - type: string (required, 'expense' | 'income' | 'transfer' | 'refund')
+//   - amount: number (required, > 0)
+//   - categoryId: string (required, 1..50 chars)
+//   - note: string (required, <= 300 chars)
+//   - date: string (required, YYYY-MM-DD, size == 10)
+//   - monthKey: string (required, YYYY-MM, size == 7, matches date[0:7])
+//   - createdByUid: string (required, immutable, == request.auth.uid on create)
+//   - createdByName: string (required, <= 80 chars)
+//   - transferGroupId: string | null (optional/nullable, <= 128 chars)
+//   - transferDirection: string | null (optional/nullable, 'out' | 'in')
+//   - counterpartyLabel: string | null (optional/nullable, <= 100 chars)
+//   - readableUids: list<string> (required, size 1..2, includes createdByUid)
+//   - writableUids: list<string> (required, size 1..2, subset of readableUids, includes createdByUid)
+//   - createdAt: number (required, immutable, > 0)
+//
+// Collection: categories
+// Document ID: {catId}
+// Fields:
+//   - id: string (optional, immutable if set, 1..128 chars)
+//   - ownerUid: string (required, immutable, == request.auth.uid on create)
+//   - coupleId: string | null (optional/nullable, <= 128 chars)
+//   - label: string (optional, 1..50 chars; required if labelId/labelEn absent)
+//   - labelId: string (optional, 1..50 chars; required with labelEn if label absent)
+//   - labelEn: string (optional, 1..50 chars; required with labelId if label absent)
+//   - emoji: string (required, 1..16 chars)
+//   - color: string (required, 1..20 chars)
+//   - isCustom: bool (required, must be true)
+//   - readableUids: list<string> (required, size 1..2, includes ownerUid)
+//   - createdAt: number (optional, immutable if set, > 0)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function uid() {
+      return request.auth.uid;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && uid() == userId;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    function isBoundedString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isOptionalNullableString(mapData, key, maxLen) {
+      return !(key in mapData)
+        || mapData[key] == null
+        || (mapData[key] is string && mapData[key].size() <= maxLen);
+    }
+
+    function isValidUidList(listVal) {
+      return listVal is list
+        && listVal.size() >= 1
+        && listVal.size() <= 2
+        && isNonEmptyString(listVal[0], 128)
+        && (listVal.size() < 2 || (isNonEmptyString(listVal[1], 128) && listVal[0] != listVal[1]));
+    }
+
+    function isValidDateString(dateStr) {
+      return dateStr is string
+        && dateStr.size() == 10
+        && dateStr.matches('^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$');
+    }
+
+    function isValidMonthKey(monthKey) {
+      return monthKey is string
+        && monthKey.size() == 7
+        && monthKey.matches('^[0-9]{4}-(0[1-9]|1[0-2])$');
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidUserProfile(profile) {
+      return profile is map
+        && profile.keys().hasAll(['displayName', 'email', 'locale', 'currency', 'createdAt'])
+        && profile.keys().hasOnly(['displayName', 'email', 'photoURL', 'locale', 'currency', 'createdAt'])
+        && isBoundedString(profile.displayName, 80)
+        && isBoundedString(profile.email, 160)
+        && isOptionalNullableString(profile, 'photoURL', 500)
+        && profile.locale in ['id', 'en']
+        && profile.currency == 'IDR'
+        && profile.createdAt is number
+        && profile.createdAt > 0;
+    }
+
+    function isValidUserSettings(settings) {
+      return settings is map
+        && settings.keys().hasAll(['lastUsedPocketId', 'hideAmounts'])
+        && settings.keys().hasOnly(['lastUsedPocketId', 'hideAmounts', 'hasSeenOnboarding', 'onboardingCompletedAt'])
+        && isBoundedString(settings.lastUsedPocketId, 128)
+        && settings.hideAmounts is bool
+        && (!('hasSeenOnboarding' in settings) || settings.hasSeenOnboarding is bool)
+        && (!('onboardingCompletedAt' in settings) || settings.onboardingCompletedAt == null || (settings.onboardingCompletedAt is number && settings.onboardingCompletedAt > 0));
+    }
+
+    function isValidUserDoc(data, userId) {
+      return hasRequiredFields(['uid', 'profile', 'settings'])
+        && data.uid is string
+        && data.uid == userId
+        && isValidUserProfile(data.profile)
+        && isValidUserSettings(data.settings);
+    }
+
+    function isValidPocket(data) {
+      return hasRequiredFields([
+          'ownerUid', 'name', 'color', 'icon', 'mode', 'visibility',
+          'initialBalance', 'monthlyBudget', 'targetAmount',
+          'archived', 'readableUids', 'writableUids', 'createdAt'
+        ])
+        && hasOnlyAllowedFields([
+          'id', 'ownerUid', 'coupleId', 'name', 'color', 'icon',
+          'mode', 'visibility', 'initialBalance', 'monthlyBudget',
+          'targetAmount', 'archived', 'readableUids', 'writableUids', 'createdAt',
+          'isLiquidSavings', 'targetDate', 'sinkingTemplateId'
+        ])
+        && (!('id' in data) || isNonEmptyString(data.id, 128))
+        && isNonEmptyString(data.ownerUid, 128)
+        && isOptionalNullableString(data, 'coupleId', 128)
+        && isNonEmptyString(data.name, 60)
+        && isBoundedString(data.color, 20)
+        && isBoundedString(data.icon, 16)
+        && data.mode in ['wallet', 'budget', 'goal']
+        && data.visibility in ['private', 'readonly', 'shared']
+        && data.initialBalance is number
+        && (data.monthlyBudget == null || (data.monthlyBudget is number && data.monthlyBudget >= 0))
+        && (data.targetAmount == null || (data.targetAmount is number && data.targetAmount >= 0))
+        && data.archived is bool
+        && isValidUidList(data.readableUids)
+        && isValidUidList(data.writableUids)
+        && data.writableUids.hasOnly(data.readableUids)
+        && (data.visibility != 'private' || (data.readableUids.size() == 1 && data.writableUids.size() == 1))
+        && data.createdAt is number
+        && data.createdAt > 0
+        && (!('isLiquidSavings' in data) || data.isLiquidSavings == null || data.isLiquidSavings is bool)
+        && (!('targetDate' in data) || data.targetDate == null || isValidDateString(data.targetDate))
+        && (!('sinkingTemplateId' in data) || data.sinkingTemplateId == null || data.sinkingTemplateId in ['lebaran', 'pajak_stnk', 'kondangan', 'qurban', 'servis', 'tahun_ajaran']);
+    }
+
+    function isValidTransaction(data) {
+      return hasRequiredFields([
+          'pocketId', 'type', 'amount', 'categoryId', 'note',
+          'date', 'monthKey', 'createdByUid', 'createdByName',
+          'readableUids', 'writableUids', 'createdAt'
+        ])
+        && hasOnlyAllowedFields([
+          'id', 'pocketId', 'type', 'amount', 'categoryId', 'note',
+          'date', 'monthKey', 'createdByUid', 'createdByName',
+          'transferGroupId', 'transferDirection', 'counterpartyLabel',
+          'readableUids', 'writableUids', 'createdAt'
+        ])
+        && (!('id' in data) || isNonEmptyString(data.id, 128))
+        && isNonEmptyString(data.pocketId, 128)
+        && data.type in ['expense', 'income', 'transfer', 'refund']
+        && data.amount is number
+        && data.amount > 0
+        && isNonEmptyString(data.categoryId, 50)
+        && isBoundedString(data.note, 300)
+        && isValidDateString(data.date)
+        && isValidMonthKey(data.monthKey)
+        && data.date[0:7] == data.monthKey
+        && isNonEmptyString(data.createdByUid, 128)
+        && isBoundedString(data.createdByName, 80)
+        && isOptionalNullableString(data, 'transferGroupId', 128)
+        && (!('transferDirection' in data) || data.transferDirection == null || data.transferDirection in ['out', 'in'])
+        && isOptionalNullableString(data, 'counterpartyLabel', 100)
+        && isValidUidList(data.readableUids)
+        && isValidUidList(data.writableUids)
+        && data.writableUids.hasOnly(data.readableUids)
+        && data.createdAt is number
+        && data.createdAt > 0;
+    }
+
+    function isValidCategory(data) {
+      return hasRequiredFields(['ownerUid', 'emoji', 'color', 'readableUids'])
+        && hasOnlyAllowedFields([
+          'id', 'ownerUid', 'coupleId', 'label', 'labelId', 'labelEn',
+          'emoji', 'color', 'isCustom', 'readableUids', 'createdAt'
+        ])
+        && (!('id' in data) || isNonEmptyString(data.id, 128))
+        && isNonEmptyString(data.ownerUid, 128)
+        && isOptionalNullableString(data, 'coupleId', 128)
+        && (!('label' in data) || isNonEmptyString(data.label, 50))
+        && (!('labelId' in data) || isNonEmptyString(data.labelId, 50))
+        && (!('labelEn' in data) || isNonEmptyString(data.labelEn, 50))
+        && (('label' in data) || ('labelId' in data && 'labelEn' in data))
+        && isNonEmptyString(data.emoji, 16)
+        && isNonEmptyString(data.color, 20)
+        && ('isCustom' in data && data.isCustom is bool && data.isCustom == true)
+        && isValidUidList(data.readableUids)
+        && data.ownerUid in data.readableUids
+        && (((!('coupleId' in data) || data.coupleId == null) && data.readableUids.size() == 1)
+          || ('coupleId' in data && data.coupleId is string && data.coupleId.size() >= 1 && data.readableUids.size() <= 2))
+        && (!('createdAt' in data) || (data.createdAt is number && data.createdAt > 0));
+    }
+
+    function isValidPaydayConfigDoc(data) {
+      return data.keys().hasAll(['sourcePocketId', 'allocations'])
+        && data.keys().hasOnly(['sourcePocketId', 'lastPaydayMonthKey', 'allocations', 'updatedAt'])
+        && isBoundedString(data.sourcePocketId, 128)
+        && (!('lastPaydayMonthKey' in data) || data.lastPaydayMonthKey == null || isValidMonthKey(data.lastPaydayMonthKey))
+        && data.allocations is list
+        && data.allocations.size() >= 1
+        && data.allocations.size() <= 8
+        && (!('updatedAt' in data) || (data.updatedAt is number && data.updatedAt > 0));
+    }
+
+    function isValidReflectionDoc(data, txId) {
+      return data.keys().hasAll(['txId', 'tag', 'updatedAt'])
+        && data.keys().hasOnly(['txId', 'tag', 'updatedAt'])
+        && isNonEmptyString(data.txId, 128)
+        && data.txId == txId
+        && data.tag in ['puas', 'biasa', 'impulsif']
+        && data.updatedAt is number
+        && data.updatedAt > 0;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. Launch seat counter (public single-doc get for LandingPage; list/write strictly server-only)
+    match /system/launchConfig {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // 2. Users: owner can read, create (without billing/couple), and update profile/settings only.
+    // billing and couple fields are strictly server-only (Admin SDK / Cloud Functions).
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && !('billing' in request.resource.data)
+        && !('couple' in request.resource.data)
+        && hasOnlyAllowedFields(['uid', 'profile', 'settings'])
+        && isValidUserDoc(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && hasOnlyAllowedFields(['uid', 'profile', 'settings', 'billing', 'couple'])
+        && areImmutableFieldsUnchanged(['billing', 'couple', 'uid'])
+        && isValidUserDoc(request.resource.data, userId)
+        && request.resource.data.profile.createdAt == resource.data.profile.createdAt;
+      allow delete: if false;
+    }
+
+    // 2a. User private settings subcollection (e.g. paydayConfig; strictly owner-only)
+    match /users/{userId}/private/{docId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && docId == 'paydayConfig'
+        && isValidPaydayConfigDoc(request.resource.data);
+      allow delete: if isOwner(userId);
+    }
+
+    // 2b. User private transaction reflection tags (strictly owner-only, never visible to partner)
+    match /users/{userId}/reflections/{txId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && isValidReflectionDoc(request.resource.data, txId);
+      allow delete: if isOwner(userId);
+    }
+
+    // 3. Couples: readable by members, mutated only via Cloud Functions (invite/unpair/webhook)
+    match /couples/{coupleId} {
+      allow read: if isSignedIn()
+        && resource != null
+        && 'memberUids' in resource.data
+        && uid() in resource.data.memberUids;
+      allow write: if false;
+    }
+
+    // 4. Couple invite codes: handled strictly via Cloud Functions
+    match /coupleInvites/{code} {
+      allow read, write: if false;
+    }
+
+    // 5. Pockets: constant-time ACL via readableUids / writableUids
+    match /pockets/{pocketId} {
+      allow read: if isSignedIn() && uid() in resource.data.readableUids;
+      allow create: if isSignedIn()
+        && isValidPocket(request.resource.data)
+        && request.resource.data.ownerUid == uid()
+        && uid() in request.resource.data.readableUids
+        && uid() in request.resource.data.writableUids
+        && request.resource.data.archived == false;
+      allow update: if isSignedIn()
+        && uid() in resource.data.writableUids
+        && isValidPocket(request.resource.data)
+        && areImmutableFieldsUnchanged(['id', 'ownerUid', 'createdAt'])
+        && resource.data.ownerUid in request.resource.data.readableUids
+        && resource.data.ownerUid in request.resource.data.writableUids
+        && (uid() == resource.data.ownerUid
+          || areImmutableFieldsUnchanged(['readableUids', 'writableUids', 'visibility', 'coupleId', 'archived']));
+      allow delete: if isSignedIn() && resource.data.ownerUid == uid();
+    }
+
+    // 6. Transactions: constant-time ACL via readableUids / writableUids
+    match /transactions/{txId} {
+      allow read: if isSignedIn() && uid() in resource.data.readableUids;
+      allow create: if isSignedIn()
+        && isValidTransaction(request.resource.data)
+        && request.resource.data.createdByUid == uid()
+        && uid() in request.resource.data.readableUids
+        && uid() in request.resource.data.writableUids;
+      allow update: if isSignedIn()
+        && uid() in resource.data.writableUids
+        && isValidTransaction(request.resource.data)
+        && areImmutableFieldsUnchanged(['id', 'createdByUid', 'createdAt'])
+        && resource.data.createdByUid in request.resource.data.readableUids
+        && resource.data.createdByUid in request.resource.data.writableUids
+        && (uid() == resource.data.createdByUid
+          || areImmutableFieldsUnchanged(['readableUids', 'writableUids', 'pocketId']));
+      allow delete: if isSignedIn() && uid() in resource.data.writableUids;
+    }
+
+    // 7. Custom categories per user
+    match /categories/{catId} {
+      allow read: if isSignedIn() && uid() in resource.data.readableUids;
+      allow create: if isSignedIn()
+        && isValidCategory(request.resource.data)
+        && request.resource.data.ownerUid == uid()
+        && uid() in request.resource.data.readableUids;
+      allow update: if isSignedIn()
+        && resource.data.ownerUid == uid()
+        && isValidCategory(request.resource.data)
+        && areImmutableFieldsUnchanged(['id', 'ownerUid', 'createdAt', 'isCustom']);
+      allow delete: if isSignedIn()
+        && resource.data.ownerUid == uid()
+        && ('isCustom' in resource.data && resource.data.isCustom == true);
+    }
+
+    // 8. Default deny fallback
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

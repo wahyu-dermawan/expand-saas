@@ -1,0 +1,171 @@
+{
+  "pockets": [
+    {
+      "id": "pocket-1720000001000",
+      "name": "Belanja Bulanan",
+      "color": "#7AAF8E",
+      "nilai": 5000000,
+      "ownerEmail": "Partner_A@Example.com",
+      "createdAt": 1720000001000
+    },
+    {
+      "id": "pocket-gaji-partner-a",
+      "name": "Tabungan Gaji",
+      "color": "#5BA4CF",
+      "value": 8600000,
+      "ownerEmail": "partner_a@example.com",
+      "createdAt": 1720000002000
+    },
+    {
+      "id": "pocket-1720000003000",
+      "name": "Dana Darurat",
+      "color": "#C9973A",
+      "nilai": null,
+      "ownerEmail": "partner_a@example.com",
+      "createdAt": 1720000003000
+    },
+    {
+      "id": "pocket-1720000004000",
+      "name": "Jajan & Kopi",
+      "color": "#E8677A",
+      "nilai": "1500000",
+      "ownerEmail": "PARTNER_A@EXAMPLE.COM",
+      "createdAt": 1720000004000
+    },
+    {
+      "id": "pocket-partner-b-1",
+      "name": "Dompet Partner B",
+      "color": "#9B8EC4",
+      "nilai": 3000000,
+      "ownerEmail": "partner_b@example.com",
+      "createdAt": 1720000005000
+    }
+  ],
+  "expenseCategories": [
+    {
+      "id": "cat-1720000100000",
+      "value": "custom_kopi_susu_1720000100000",
+      "label": "Kopi Susu",
+      "emoji": "☕",
+      "color": "#A47148"
+    },
+    {
+      "id": "cat-1720000200000",
+      "value": "custom_super_long_custom_category_slug_that_exceeds_fifty_characters_limit_1720000200000",
+      "label": "Langganan Streaming & Cloud",
+      "emoji": "📺",
+      "color": "#5BA4CF"
+    }
+  ],
+  "expenses": [
+    {
+      "id": "exp-1720100001000",
+      "amount": 45000,
+      "category": "makan",
+      "note": "Nasi padang siang",
+      "date": "2026-07-01",
+      "pocketId": "pocket-1720000001000",
+      "ownerEmail": "partner_a@example.com",
+      "timestamp": 1782882000000
+    },
+    {
+      "id": "exp-gaji-july2026",
+      "type": "income",
+      "amount": 12000000,
+      "category": "gaji",
+      "note": "Gaji bulanan Juli",
+      "date": "2026-07-02",
+      "pocketId": "pocket-gaji-partner-a",
+      "ownerEmail": "Partner_A@Example.com",
+      "timestamp": 1782968400000
+    },
+    {
+      "id": "exp-1720100003000",
+      "type": "expense",
+      "amount": "75000",
+      "category": "custom_kopi_susu_1720000100000",
+      "note": "Es kopi susu berdua",
+      "date": "2026-07-03",
+      "pocketId": "pocket-1720000004000",
+      "ownerEmail": "partner_a@example.com",
+      "timestamp": 1783054800000
+    },
+    {
+      "id": "exp-1720100004000",
+      "type": "expense",
+      "amount": 149000,
+      "category": "custom_super_long_custom_category_slug_that_exceeds_fifty_characters_limit_1720000200000",
+      "note": null,
+      "date": "2026-07-04",
+      "pocketId": null,
+      "ownerEmail": "partner_a@example.com",
+      "timestamp": 1783141200000
+    },
+    {
+      "id": "exp-1720100005000",
+      "type": "expense",
+      "amount": 250000,
+      "category": "pakaian",
+      "note": "Kemeja kerja",
+      "date": "2026-07-05T20:00:00Z",
+      "pocketId": "",
+      "ownerEmail": "partner_a@example.com",
+      "timestamp": 0
+    },
+    {
+      "id": "exp-1720100006000",
+      "type": "expense",
+      "amount": 1500000,
+      "category": "pernikahan",
+      "note": "DP souvenir acara keluarga — catatan sangat panjang untuk menguji batas maksimal tiga ratus karakter pada transaksi Firestore. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat extra trailing words.",
+      "pocketId": "pocket-deleted-999",
+      "ownerEmail": "partner_a@example.com",
+      "timestamp": {
+        "seconds": 1783314000,
+        "nanoseconds": 0
+      }
+    },
+    {
+      "id": "exp-1720100007000",
+      "amount": 60000,
+      "category": "unknown_legacy_slug",
+      "note": "Titip beli barang di dompet partner",
+      "date": "2026-07-07",
+      "pocketId": "pocket-partner-b-1",
+      "ownerEmail": "partner_a@example.com"
+    },
+    {
+      "id": "exp-invalid-zero",
+      "type": "expense",
+      "amount": 0,
+      "category": "belanja",
+      "note": "Should be skipped (zero amount)",
+      "date": "2026-07-08",
+      "pocketId": "pocket-1720000001000",
+      "ownerEmail": "partner_a@example.com",
+      "timestamp": 1783486800000
+    },
+    {
+      "id": "exp-invalid-negative",
+      "type": "expense",
+      "amount": -5000,
+      "category": "transport",
+      "note": "Should be skipped (negative amount)",
+      "date": "2026-07-09",
+      "pocketId": "pocket-1720000001000",
+      "ownerEmail": "partner_a@example.com",
+      "timestamp": 1783573200000
+    },
+    {
+      "id": "exp-partner-b-1",
+      "type": "expense",
+      "amount": 95000,
+      "category": "hiburan",
+      "note": "Tiket bioskop partner B",
+      "date": "2026-07-10",
+      "pocketId": "pocket-partner-b-1",
+      "ownerEmail": "partner_b@example.com",
+      "timestamp": 1783659600000
+    }
+  ]
+}
