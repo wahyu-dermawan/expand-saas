@@ -50,25 +50,28 @@ const QUICK_CHIPS = [10_000, 25_000, 50_000, 100_000]
 
 const TAB_ACCENT: Record<
   SheetTab,
-  { hex: string; pillBg: string; border: string; btnClass: string }
+  { hex: string; inkText: string; pillBg: string; border: string; btnClass: string }
 > = {
   expense: {
     hex: 'var(--destructive)',
+    inkText: 'var(--destructive-ink)',
     pillBg: 'var(--destructive-soft)',
-    border: 'var(--destructive)',
-    btnClass: 'bg-[var(--destructive)] hover:opacity-95',
+    border: 'var(--border-strong)',
+    btnClass: 'bg-[var(--primary)] hover:bg-[var(--primary-hover)]',
   },
   income: {
     hex: 'var(--success)',
+    inkText: 'var(--success-ink)',
     pillBg: 'var(--success-soft)',
-    border: 'var(--success)',
-    btnClass: 'bg-[var(--success)] hover:opacity-95',
+    border: 'var(--border-strong)',
+    btnClass: 'bg-[var(--primary)] hover:bg-[var(--primary-hover)]',
   },
   transfer: {
     hex: 'var(--info)',
+    inkText: 'var(--info-ink)',
     pillBg: 'var(--info-soft)',
-    border: 'var(--info)',
-    btnClass: 'bg-[var(--info)] hover:opacity-95',
+    border: 'var(--border-strong)',
+    btnClass: 'bg-[var(--primary)] hover:bg-[var(--primary-hover)]',
   },
 }
 
@@ -433,7 +436,7 @@ export default function QuickLogSheet({
 
         {/* Header + Type Switch */}
         <div className="mb-3 flex items-center justify-between gap-2">
-          <div className="flex flex-1 gap-1 rounded-xl bg-[var(--surface)] p-1 border border-[var(--border-soft)]">
+          <div className="flex flex-1 gap-1 rounded-xl bg-[var(--muted)] p-1 border border-[var(--border)]">
             {tabs.map((item) => {
               const active = tab === item.id
               return (
@@ -442,9 +445,11 @@ export default function QuickLogSheet({
                   type="button"
                   disabled={item.disabled}
                   onClick={() => handleTabChange(item.id)}
-                  style={active ? { backgroundColor: TAB_ACCENT[item.id].hex } : undefined}
+                  style={active ? { color: TAB_ACCENT[item.id].inkText } : undefined}
                   className={`min-h-[44px] flex-1 rounded-lg px-2 text-xs font-bold transition disabled:opacity-35 ${
-                    active ? 'text-[var(--primary-foreground)] shadow-2xs' : 'text-[var(--ink-mid)]'
+                    active
+                      ? 'bg-[var(--surface)] shadow-2xs'
+                      : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
                   }`}
                 >
                   {item.label}
@@ -456,7 +461,7 @@ export default function QuickLogSheet({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--surface)] border border-[var(--border-soft)] text-[var(--ink-mid)] hover:text-[var(--ink)]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -464,12 +469,9 @@ export default function QuickLogSheet({
 
         {/* Amount Area: Clean Desktop Text Input vs. Mobile Readout */}
         {!showKeypad ? (
-          <div
-            className="mb-2.5 rounded-2xl bg-[var(--surface)] px-4 py-3 border transition"
-            style={{ borderColor: accent.border }}
-          >
+          <div className="mb-2.5 rounded-2xl bg-[var(--surface)] px-4 py-3 border border-[var(--border-strong)] focus-within:border-[var(--primary)] focus-within:ring-2 focus-within:ring-[var(--primary-soft)] transition">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-extrabold text-[var(--ink-mid)]">Rp</span>
+              <span className="text-sm font-bold text-[var(--muted-foreground)]">Rp</span>
               <input
                 ref={amountInputRef}
                 type="text"
@@ -483,29 +485,26 @@ export default function QuickLogSheet({
                   }
                 }}
                 placeholder={t.amountPlaceholder}
-                className="w-full bg-transparent text-right text-2xl font-black tracking-tight text-[var(--ink)] outline-none placeholder:text-sm placeholder:font-semibold placeholder:text-[var(--ink-mid)]/65 tabular-nums"
+                className="w-full bg-transparent text-right text-2xl font-extrabold tracking-tight text-[var(--foreground)] outline-none focus-visible:outline-none placeholder:text-sm placeholder:font-medium placeholder:text-[var(--subtle-foreground)] tabular-nums"
               />
               <button
                 type="button"
                 onClick={() => setShowKeypad(true)}
                 title={locale === 'en' ? 'Open keypad' : 'Buka kalkulator'}
                 aria-label={locale === 'en' ? 'Open keypad' : 'Buka kalkulator'}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border-soft)] bg-[var(--canvas)] text-[var(--ink-mid)] hover:text-[var(--ink)]"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--muted)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               >
                 <Calculator className="h-4 w-4" />
               </button>
             </div>
             {(hasMathOp || (expr && !/^\d+$/.test(expr))) && (
-              <div className="mt-1 text-right text-xs font-extrabold tabular-nums" style={{ color: accent.hex }}>
+              <div className="mt-1 text-right text-xs font-bold tabular-nums" style={{ color: accent.inkText }}>
                 = {formatIdr(evaluatedAmount)}
               </div>
             )}
           </div>
         ) : (
-          <div
-            className="mb-2.5 rounded-2xl bg-[var(--surface)] px-4 py-3 border flex items-center justify-between gap-2"
-            style={{ borderColor: accent.border }}
-          >
+          <div className="mb-2.5 rounded-2xl bg-[var(--surface)] px-4 py-3 border border-[var(--border-strong)] flex items-center justify-between gap-2">
             {isDesktop ? (
               <button
                 type="button"
@@ -528,19 +527,14 @@ export default function QuickLogSheet({
           </div>
         )}
 
-        {/* Quick-Amount Chips (Tab-Matched Accent) */}
+        {/* Quick-Amount Chips (Calm Neutral -> Primary Hover) */}
         <div className="mb-3 flex gap-1.5 overflow-x-auto no-scrollbar">
           {QUICK_CHIPS.map((amt) => (
             <button
               key={amt}
               type="button"
               onClick={() => addChip(amt)}
-              style={{
-                backgroundColor: accent.pillBg,
-                borderColor: accent.border,
-                color: accent.hex,
-              }}
-              className="min-h-[44px] shrink-0 rounded-full border px-3.5 text-xs font-bold active:scale-95 transition"
+              className="min-h-[40px] shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs font-bold text-[var(--foreground)] hover:border-[var(--primary)] hover:bg-[var(--primary-soft)] hover:text-[var(--primary)] active:scale-95 transition"
             >
               +{amt / 1000}rb
             </button>
@@ -592,7 +586,7 @@ export default function QuickLogSheet({
                 value={pocketId}
                 disabled={isPartnerCreated || isLockedEdit || hasNoWritablePocket}
                 onChange={(e) => handleFromPocketChange(e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-[var(--border-soft)] bg-[var(--surface)] px-3 text-sm sm:text-xs font-bold text-[var(--ink)] disabled:opacity-60"
+                className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-sm sm:text-xs font-bold text-[var(--foreground)] disabled:opacity-60"
               >
                 {hasNoWritablePocket && (
                   <option value="">
@@ -619,7 +613,7 @@ export default function QuickLogSheet({
                   value={toPocketId}
                   disabled={hasNoWritablePocket}
                   onChange={(e) => setToPocketId(e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-[var(--border-soft)] bg-[var(--surface)] px-3 text-sm sm:text-xs font-bold text-[var(--ink)] disabled:opacity-60"
+                  className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-sm sm:text-xs font-bold text-[var(--foreground)] disabled:opacity-60"
                 >
                   {!toPocketId && (
                     <option value="">
@@ -664,17 +658,10 @@ export default function QuickLogSheet({
                   key={cat.id}
                   type="button"
                   onClick={() => setCategoryId(cat.id)}
-                  style={
+                  className={`flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition ${
                     active
-                      ? {
-                          borderColor: accent.hex,
-                          backgroundColor: accent.pillBg,
-                          color: 'var(--ink)',
-                        }
-                      : undefined
-                  }
-                  className={`flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition ${
-                    active ? '' : 'border-[var(--border-soft)] bg-[var(--surface)] text-[var(--ink-mid)]'
+                      ? 'border-[var(--primary)] bg-[var(--primary-soft)] text-[var(--primary-hover)]'
+                      : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
                   }`}
                 >
                   <span>{cat.emoji}</span>

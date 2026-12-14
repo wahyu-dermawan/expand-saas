@@ -71,14 +71,16 @@ body {
   overscroll-behavior-y: none;
 }
 
-::selection {
-  background-color: var(--primary-soft);
-  color: var(--foreground);
-}
+@layer base {
+  ::selection {
+    background-color: var(--primary-soft);
+    color: var(--foreground);
+  }
 
-:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
 }
 
 .pb-safe {
