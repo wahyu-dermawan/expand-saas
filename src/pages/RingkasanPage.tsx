@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { ChevronRight, Download, Lock, TrendingDown, TrendingUp, X } from 'lucide-react'
 import toast from 'react-hot-toast'
 import * as XLSX from 'xlsx'
+import EntityIcon from '../components/EntityIcon'
 import MoneyDateCard from '../components/MoneyDateCard'
 import SavingsCompoundingCard from '../components/SavingsCompoundingCard'
 import { formatCompactIdr, formatIdr } from '../lib/currency'
@@ -818,8 +819,8 @@ export default function RingkasanPage({
                     className="w-full min-h-[44px] rounded-xl px-2.5 py-2 text-left hover:bg-[var(--rose-pale)]/55 active:scale-[0.99] transition space-y-1.5"
                   >
                     <div className="flex items-center justify-between gap-2 text-xs font-bold">
-                      <span className="flex min-w-0 items-center gap-1.5 text-[var(--ink)]">
-                        <span>{c.emoji}</span>
+                      <span className="flex min-w-0 items-center gap-2 text-[var(--ink)]">
+                        <EntityIcon value={c.emoji} color={c.color} size="sm" variant="soft" />
                         <span className="truncate">{getCategoryLabel(c, locale)}</span>
                         <span className="shrink-0 rounded-full bg-[var(--canvas)] px-1.5 py-0.5 text-[10px] font-extrabold text-[var(--ink-mid)]">
                           {c.count}x · {sharePct}%
@@ -944,13 +945,20 @@ export default function RingkasanPage({
                           <span>{formatDateGroupLabel(tx.date, locale)}</span>
                           {pocket && (
                             <span
-                              className="rounded-full px-2 py-0.5"
+                              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5"
                               style={{
                                 backgroundColor: `${pocket.color}18`,
                                 color: pocket.color,
                               }}
                             >
-                              {pocket.icon} {pocket.name}
+                              <EntityIcon
+                                value={pocket.icon}
+                                color={pocket.color}
+                                size="xs"
+                                variant="plain"
+                                className="h-3 w-3"
+                              />
+                              <span>{pocket.name}</span>
                             </span>
                           )}
                           {pocket?.visibility === 'shared' && (

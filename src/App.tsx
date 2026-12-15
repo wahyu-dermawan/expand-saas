@@ -982,6 +982,7 @@ export default function App() {
         defaultPocketId={effectiveUser.settings.lastUsedPocketId}
         locale={locale}
         lockedPocketIds={softDowngrade.lockedPocketIds}
+        recentTransactions={hydratedTransactions}
       />
 
       <RitualGajianModal

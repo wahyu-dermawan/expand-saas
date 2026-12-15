@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Copy, Crown, Globe, HeartHandshake, LogOut, Plus, ShieldCheck, Sparkles, Tag, Trash2, Unlink, UserPlus, X } from 'lucide-react'
 import toast from 'react-hot-toast'
+import EntityIcon from '../components/EntityIcon'
+import IconStudioPicker from '../components/IconStudioPicker'
 import { formatIdr } from '../lib/currency'
 import { COPY } from '../lib/i18n'
 import {
@@ -32,9 +34,6 @@ interface ProfilPageProps {
   onSetShowUpgrade: (open: boolean) => void
 }
 
-const CAT_EMOJIS = ['🏷️', '☕', '🧋', '🛍️', '🚗', '🎮', '📚', '🐾', '💐', '🧾']
-const CAT_COLORS = ['#0F766E', '#15803D', '#4338CA', '#B45309', '#0369A1', '#C83E4D']
-
 export default function ProfilPage({
   user,
   customCategories,
@@ -54,7 +53,7 @@ export default function ProfilPage({
 
   const [showCatModal, setShowCatModal] = useState(false)
   const [catLabel, setCatLabel] = useState('')
-  const [catEmoji, setCatEmoji] = useState('🏷️')
+  const [catEmoji, setCatEmoji] = useState('icon:tag')
   const [catColor, setCatColor] = useState('#0F766E')
 
   // Couple mode live state
@@ -301,7 +300,9 @@ export default function ProfilPage({
                   color: 'var(--ink)',
                 }}
               >
-                <span>{c.emoji}</span>
+                <span>
+                  <EntityIcon value={c.emoji} color={c.color} size="xs" variant="plain" className="h-3.5 w-3.5" />
+                </span>
                 <span>{locale === 'en' ? c.labelEn : c.labelId}</span>
               </span>
             ))}
@@ -516,11 +517,7 @@ export default function ProfilPage({
                   return (
                     <div key={c.id} className="flex items-center justify-between py-2.5">
                       <div className="flex items-center gap-2.5">
-                        <span className="text-lg">{c.emoji}</span>
-                        <span
-                          className="h-2.5 w-2.5 rounded-full"
-                          style={{ backgroundColor: c.color }}
-                        />
+                        <EntityIcon value={c.emoji} color={c.color} size="sm" variant="soft" />
                         <span className="text-xs font-extrabold text-[var(--ink)]">
                           {locale === 'en' ? c.labelEn : c.labelId}
                         </span>
@@ -542,23 +539,6 @@ export default function ProfilPage({
             )}
 
             <form onSubmit={handleAddCategory} className="space-y-3">
-              <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
-                {CAT_EMOJIS.map((em) => (
-                  <button
-                    key={em}
-                    type="button"
-                    onClick={() => setCatEmoji(em)}
-                    className={`h-9 w-9 shrink-0 rounded-xl border text-lg ${
-                      catEmoji === em
-                        ? 'border-[var(--rose)] bg-[var(--rose-light)]'
-                        : 'border-[var(--border-soft)] bg-[var(--surface)]'
-                    }`}
-                  >
-                    {em}
-                  </button>
-                ))}
-              </div>
-
               <input
                 type="text"
                 required
@@ -566,23 +546,17 @@ export default function ProfilPage({
                 value={catLabel}
                 onChange={(e) => setCatLabel(e.target.value)}
                 placeholder={locale === 'en' ? 'Category name (e.g. Coffee)' : 'Nama kategori (mis. Kopi)'}
-                className="w-full rounded-xl border border-[var(--border-soft)] bg-[var(--surface)] px-3.5 py-2.5 text-xs font-bold text-[var(--ink)]"
+                className="h-11 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-xs font-bold text-[var(--foreground)] placeholder:text-[var(--subtle-foreground)] outline-none focus:border-[var(--primary)]"
               />
 
-              <div className="flex gap-2">
-                {CAT_COLORS.map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    onClick={() => setCatColor(c)}
-                    className="h-7 w-7 rounded-full border-2"
-                    style={{
-                      backgroundColor: c,
-                      borderColor: catColor === c ? 'var(--ink)' : 'transparent',
-                    }}
-                  />
-                ))}
-              </div>
+              <IconStudioPicker
+                value={catEmoji}
+                color={catColor}
+                onChangeValue={setCatEmoji}
+                onChangeColor={setCatColor}
+                previewLabel={catLabel}
+                locale={locale}
+              />
 
               <button
                 type="submit"

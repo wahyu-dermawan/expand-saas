@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Calendar, Eye, Lock, Pencil, Plus, Sparkles, Users, X } from 'lucide-react'
 import toast from 'react-hot-toast'
+import EntityIcon from '../components/EntityIcon'
+import IconStudioPicker from '../components/IconStudioPicker'
 import SinkingFundTemplates from '../components/SinkingFundTemplates'
 import { formatCompactIdr, formatIdr, parseIdr } from '../lib/currency'
 import {
@@ -50,8 +52,7 @@ interface PocketPageProps {
   softDowngrade?: PocketSoftDowngrade
 }
 
-const COLORS = ['#0F766E', '#15803D', '#4338CA', '#B45309', '#0369A1', '#C83E4D']
-const ICONS = ['👛', '☕', '🛒', '✈️', '🏠', '💊', '🎁', '💰']
+const DEFAULT_POCKET_COLOR = '#0F766E'
 
 export default function PocketPage({
   user,
@@ -72,8 +73,8 @@ export default function PocketPage({
   const [showModal, setShowModal] = useState(false)
   const [editingPocket, setEditingPocket] = useState<Pocket | null>(null)
   const [name, setName] = useState('')
-  const [icon, setIcon] = useState('👛')
-  const [color, setColor] = useState(COLORS[0])
+  const [icon, setIcon] = useState('icon:wallet')
+  const [color, setColor] = useState(DEFAULT_POCKET_COLOR)
   const [mode, setMode] = useState<PocketMode>('wallet')
   const [visibility, setVisibility] = useState<PocketVisibility>('private')
   const [initialRaw, setInitialRaw] = useState('')
@@ -128,8 +129,8 @@ export default function PocketPage({
     }
     setEditingPocket(null)
     setName('')
-    setIcon('👛')
-    setColor(COLORS[0])
+    setIcon('icon:wallet')
+    setColor(DEFAULT_POCKET_COLOR)
     setMode('wallet')
     setVisibility('private')
     setInitialRaw('')
@@ -399,12 +400,7 @@ export default function PocketPage({
       >
         <div className="flex items-start justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2.5">
-            <div
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-lg"
-              style={{ backgroundColor: `${pocket.color}1C` }}
-            >
-              {pocket.icon}
-            </div>
+            <EntityIcon value={pocket.icon} color={pocket.color} size="md" variant="soft" />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5">
                 <h3 className="truncate text-sm font-extrabold text-[var(--ink)]">{pocket.name}</h3>
@@ -724,23 +720,6 @@ export default function PocketPage({
               </button>
             </div>
 
-            <div className="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
-              {ICONS.map((ic) => (
-                <button
-                  key={ic}
-                  type="button"
-                  onClick={() => setIcon(ic)}
-                  className={`h-11 w-11 shrink-0 rounded-xl border text-lg ${
-                    icon === ic
-                      ? 'border-[var(--rose)] bg-[var(--rose-light)]'
-                      : 'border-[var(--border-soft)] bg-[var(--surface)]'
-                  }`}
-                >
-                  {ic}
-                </button>
-              ))}
-            </div>
-
             <input
               type="text"
               required
@@ -750,7 +729,16 @@ export default function PocketPage({
               placeholder={
                 locale === 'en' ? 'Pocket name (e.g. Groceries)' : 'Nama pocket (mis. Uang Makan)'
               }
-              className="min-h-[44px] w-full rounded-xl border border-[var(--border-soft)] bg-[var(--surface)] px-3.5 text-sm font-bold text-[var(--ink)] placeholder:text-[var(--ink-mid)]/65"
+              className="h-11 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-sm font-bold text-[var(--foreground)] placeholder:text-[var(--subtle-foreground)] outline-none focus:border-[var(--primary)]"
+            />
+
+            <IconStudioPicker
+              value={icon}
+              color={color}
+              onChangeValue={setIcon}
+              onChangeColor={setColor}
+              previewLabel={name}
+              locale={locale}
             />
 
             <div className="grid grid-cols-3 gap-2">
@@ -926,25 +914,7 @@ export default function PocketPage({
               </label>
             )}
 
-            <div className="flex flex-wrap gap-1">
-              {COLORS.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  onClick={() => setColor(c)}
-                  aria-label={`Color ${c}`}
-                  className="flex h-11 w-11 items-center justify-center rounded-full"
-                >
-                  <span
-                    className="block h-7 w-7 rounded-full border-2"
-                    style={{
-                      backgroundColor: c,
-                      borderColor: color === c ? 'var(--ink)' : 'transparent',
-                    }}
-                  />
-                </button>
-              ))}
-            </div>
+            {/* Color is selected via IconStudioPicker above */}
 
             <button
               type="submit"

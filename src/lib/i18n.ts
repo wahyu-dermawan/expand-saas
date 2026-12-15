@@ -1,23 +1,23 @@
 import type { Category, Locale } from '../types/models'
 
 export const EXPENSE_CATEGORIES: Category[] = [
-  { id: 'makan', emoji: '🍽️', labelId: 'Makan', labelEn: 'Food', color: '#E8677A' },
-  { id: 'transport', emoji: '🚌', labelId: 'Transport', labelEn: 'Transport', color: '#C9973A' },
-  { id: 'belanja', emoji: '🛒', labelId: 'Belanja', labelEn: 'Shopping', color: '#9B8EC4' },
-  { id: 'tagihan', emoji: '⚡', labelId: 'Tagihan', labelEn: 'Bills', color: '#5BA4CF' },
-  { id: 'kesehatan', emoji: '💊', labelId: 'Kesehatan', labelEn: 'Health', color: '#7AAF8E' },
-  { id: 'rumah', emoji: '🏠', labelId: 'Rumah', labelEn: 'Home', color: '#D4773A' },
-  { id: 'hiburan', emoji: '🎮', labelId: 'Hiburan', labelEn: 'Fun', color: '#B06EB0' },
-  { id: 'lainnya', emoji: '✨', labelId: 'Lainnya', labelEn: 'Other', color: '#8C8C9A' },
+  { id: 'makan', emoji: '🍽️', labelId: 'Makan', labelEn: 'Food', color: '#C83E4D' },
+  { id: 'transport', emoji: '🚌', labelId: 'Transport', labelEn: 'Transport', color: '#B45309' },
+  { id: 'belanja', emoji: '🛒', labelId: 'Belanja', labelEn: 'Shopping', color: '#4338CA' },
+  { id: 'tagihan', emoji: '⚡', labelId: 'Tagihan', labelEn: 'Bills', color: '#0369A1' },
+  { id: 'kesehatan', emoji: '💊', labelId: 'Kesehatan', labelEn: 'Health', color: '#15803D' },
+  { id: 'rumah', emoji: '🏠', labelId: 'Rumah', labelEn: 'Home', color: '#C2410C' },
+  { id: 'hiburan', emoji: '🎮', labelId: 'Hiburan', labelEn: 'Fun', color: '#7E22CE' },
+  { id: 'lainnya', emoji: '✨', labelId: 'Lainnya', labelEn: 'Other', color: '#334155' },
 ]
 
 export const INCOME_CATEGORIES: Category[] = [
-  { id: 'gaji', emoji: '💼', labelId: 'Gaji', labelEn: 'Salary', color: '#7AAF8E' },
-  { id: 'bonus', emoji: '🎁', labelId: 'Bonus', labelEn: 'Bonus', color: '#C9973A' },
-  { id: 'freelance', emoji: '💻', labelId: 'Freelance', labelEn: 'Freelance', color: '#5BA4CF' },
-  { id: 'investasi', emoji: '📈', labelId: 'Investasi', labelEn: 'Investment', color: '#9B8EC4' },
-  { id: 'hadiah', emoji: '🎉', labelId: 'Hadiah', labelEn: 'Gift', color: '#E8677A' },
-  { id: 'lainnya', emoji: '✨', labelId: 'Lainnya', labelEn: 'Other', color: '#8C8C9A' },
+  { id: 'gaji', emoji: '💼', labelId: 'Gaji', labelEn: 'Salary', color: '#0F766E' },
+  { id: 'bonus', emoji: '🎁', labelId: 'Bonus', labelEn: 'Bonus', color: '#B45309' },
+  { id: 'freelance', emoji: '💻', labelId: 'Freelance', labelEn: 'Freelance', color: '#0369A1' },
+  { id: 'investasi', emoji: '📈', labelId: 'Investasi', labelEn: 'Investment', color: '#4338CA' },
+  { id: 'hadiah', emoji: '🎉', labelId: 'Hadiah', labelEn: 'Gift', color: '#15803D' },
+  { id: 'lainnya', emoji: '✨', labelId: 'Lainnya', labelEn: 'Other', color: '#334155' },
 ]
 
 export const ALL_DEFAULT_CATEGORIES: Category[] = [

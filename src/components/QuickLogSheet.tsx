@@ -9,6 +9,7 @@ import {
   INCOME_CATEGORIES,
   getCategoryLabel,
 } from '../lib/i18n'
+import { sortCategoriesByUsage } from '../lib/iconRegistry'
 import type {
   Category,
   Locale,
@@ -17,6 +18,7 @@ import type {
   Transaction,
   TransactionType,
 } from '../types/models'
+import EntityIcon from './EntityIcon'
 
 export interface QuickLogPayload {
   type: TransactionType
@@ -42,6 +44,7 @@ interface QuickLogSheetProps {
   defaultPocketId: string
   locale: Locale
   lockedPocketIds?: Set<string>
+  recentTransactions?: Transaction[]
 }
 
 type SheetTab = 'expense' | 'income' | 'transfer'
@@ -106,6 +109,7 @@ export default function QuickLogSheet({
   defaultPocketId,
   locale,
   lockedPocketIds,
+  recentTransactions = [],
 }: QuickLogSheetProps) {
   const t = COPY[locale]
   const isDesktop = useIsDesktopPointer()
@@ -235,11 +239,16 @@ export default function QuickLogSheet({
 
   const activeCategories = useMemo(() => {
     const base = tab === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES
-    if (tab !== 'expense' || customCategories.length === 0) return base
-    const others = base.filter((c) => c.id === 'lainnya')
-    const main = base.filter((c) => c.id !== 'lainnya')
-    return [...main, ...customCategories, ...others]
-  }, [tab, customCategories])
+    const combined =
+      tab !== 'expense' || customCategories.length === 0
+        ? base
+        : [
+            ...base.filter((c) => c.id !== 'lainnya'),
+            ...customCategories,
+            ...base.filter((c) => c.id === 'lainnya'),
+          ]
+    return sortCategoriesByUsage(combined, recentTransactions)
+  }, [tab, customCategories, recentTransactions])
 
   function handleTabChange(nextTab: SheetTab) {
     if (isEditingTransfer && nextTab !== 'transfer') return
@@ -664,7 +673,12 @@ export default function QuickLogSheet({
                       : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
                   }`}
                 >
-                  <span>{cat.emoji}</span>
+                  <EntityIcon
+                    value={cat.emoji}
+                    color={active ? 'var(--primary-hover)' : cat.color}
+                    size="xs"
+                    variant="plain"
+                  />
                   <span>{getCategoryLabel(cat, locale)}</span>
                 </button>
               )

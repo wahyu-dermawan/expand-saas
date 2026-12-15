@@ -9,6 +9,7 @@ import {
   Users,
   X,
 } from 'lucide-react'
+import EntityIcon from '../components/EntityIcon'
 import FreedomRunwayCard from '../components/FreedomRunwayCard'
 import ReflectionInsightCard from '../components/ReflectionInsightCard'
 import { formatCompactIdr, formatIdr } from '../lib/currency'
@@ -348,7 +349,7 @@ export default function BerandaPage({
                 color: 'var(--ink)',
               }}
             >
-              <span className="shrink-0">{pocket.icon}</span>
+              <EntityIcon value={pocket.icon} color={pocket.color} size="xs" variant="plain" />
               <span className="truncate">{pocket.name}</span>
               <span className="shrink-0 text-[11px] font-extrabold text-[var(--ink-mid)] tabular-nums">
                 {formatCompactIdr(balance, hideAmounts)}
@@ -487,22 +488,21 @@ export default function BerandaPage({
                           canEdit ? 'cursor-pointer hover:bg-[var(--rose-pale)]/55' : ''
                         }`}
                       >
-                        <div
-                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-base"
-                          style={{
-                            backgroundColor: isTransfer
-                              ? 'var(--info-soft)'
-                              : cat?.color
-                                ? `${cat.color}18`
-                                : 'var(--muted)',
-                          }}
-                        >
-                          {isTransfer ? (
-                            <ArrowLeftRight className="h-4 w-4 text-[var(--lavender)]" />
-                          ) : (
-                            <span>{cat?.emoji || '✨'}</span>
-                          )}
-                        </div>
+                        {isTransfer ? (
+                          <div
+                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                            style={{ backgroundColor: 'var(--info-soft)' }}
+                          >
+                            <ArrowLeftRight className="h-4 w-4 text-[var(--info)]" />
+                          </div>
+                        ) : (
+                          <EntityIcon
+                            value={cat?.emoji}
+                            color={cat?.color || '#334155'}
+                            size="md"
+                            variant="soft"
+                          />
+                        )}
 
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-xs font-bold text-[var(--ink)]">
@@ -516,13 +516,20 @@ export default function BerandaPage({
                           <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] font-bold">
                             {pocket && (
                               <span
-                                className="rounded-full px-2 py-0.5"
+                                className="inline-flex items-center gap-1 rounded-full px-2 py-0.5"
                                 style={{
                                   backgroundColor: `${pocket.color}18`,
                                   color: pocket.color,
                                 }}
                               >
-                                {pocket.icon} {pocket.name}
+                                <EntityIcon
+                                  value={pocket.icon}
+                                  color={pocket.color}
+                                  size="xs"
+                                  variant="plain"
+                                  className="h-3 w-3"
+                                />
+                                <span>{pocket.name}</span>
                               </span>
                             )}
                             {tx.type === 'refund' && (
