@@ -1,315 +1,243 @@
-# Launch Kit & GTM Playbook (`d3-4`, `d4-4`, `d5-2`, `d6-3`, `d7-2`, `d7-3`, `d7-4`)
+# Launch Kit & GTM Playbook (v1.4 — Nusantara Calm + Psychology of Money + Icon Studio)
 
-> **Milestone:** `M5_launch_kit`  
+> **Updated:** Dec 15, 2026 · **Target Launch Window:** Dec 15 – Jan 5 (Bonus Akhir Tahun, **Gajian 25 Des**, & Resolusi Keuangan 2027)  
 > **Brand Placeholder:** Replace `[BRAND_NAME]`, `[DOMAIN_URL]`, and `[HANDLE]` with your chosen final brand from `docs/BRAND_PROPOSALS.md` before publishing.  
-> **UI Labels:** All tab, scope, pocket, and pricing labels below match the live codebase (`Beranda`, `Pocket`, `Catat Cepat`, `Ringkasan`, `Profil`, `Kamu / Pasangan / Gabungan`, `🔒 Pribadi`, `👀 Pasangan Lihat`, `🤝 Bersama`, `Rp / Hidden`, `Dompet Utama`).
+> **Design & UI Reality:** Matches the live **Nusantara Calm** 60-30-10 theme (`#F7F7F5` Warm Stone canvas, `#FFFFFF` cards, `#0F766E` Deep Teal-Emerald accent, `DM Sans`), **7 Psychology of Money features**, **Creative Icon Studio** (62+ searchable vector icons, Monograms, custom emoji), and **Smart QuickLog ordering**.
 
 ---
 
-## 1. Landing Page Copy Pack (`d3-4`)
+## 1. Indonesia Market Positioning & Campaign Calendar (Dec 2026 – Jan 2027)
 
-### 1.1 Hero Section (ID & EN)
+### 1.1 Why This Wins in Indonesia Today
+1. **"Resolusi Keuangan 2027" Peak Intent (Dec 15 – Jan 5):** Highest-intent window of the year as Indonesian workers review their year-end spending and set up a calmer system before January 1.
+2. **"Gaji Numpang Lewat" Payday Split Culture (Dec 25 – Jan 1):** Every payday week, TikTok/Reels/Threads Indonesia explodes with *"Split Gaji 50/20/15/15"* content—**Ritual Gajian 10 Detik** turns that trend into a 1-tap atomic flow.
+3. **Anti-Paylater & Dana Darurat Protection:** Predictable Indonesian expenses (*Lebaran/Mudik, Pajak STNK, Kondangan, Qurban, Servis, Tahun Ajaran Baru*) trigger Paylater traps. **Freedom Runway** (*"aman X bulan tanpa gaji"*) + **6 Sinking Fund Templates** turn budgeting into peace of mind instead of guilt.
+4. **Couple Finance Without Micromanagement:** Young couples want shared clarity on bills/groceries while keeping personal coffee/hobbies private. **3-Tier Pocket Privacy + Private Jajan + 5-Minute Money Date + `1 Pro = 2 Akun`** owns this gap cleanly.
+5. **Ad-Free & Bank-Grade Calm:** Unlike ad-bloated Play Store trackers or USD subscriptions, **[BRAND_NAME]** ships an ad-free, offline-ready PWA with calm Nusantara Calm fintech aesthetics and **Mayar QRIS/VA** (no surprise auto-debit).
 
-- **🇮🇩 Bahasa Indonesia (Default):**
-  - **Eyebrow Badge:** `✨ Untuk Sendiri & Berdua · Tanpa Iklan · Offline-Ready PWA`
-  - **Headline (`H1`):** **Catat Pengeluaran dalam 5 Detik. Sendiri Rapi, Berdua Tetap Punya Privasi.**
-  - **Subheadline:** Pisahkan pocket `Pribadi`, `Pasangan Lihat`, dan `Bersama` tanpa ribet spreadsheet atau chat WhatsApp yang tenggelam. Mulai gratis selamanya—atau aktifkan **1 Pro untuk 2 Akun**.
-  - **Primary CTA:** `Mulai Gratis Sekarang`
-  - **Secondary CTA:** `Sudah Punya Akun? Masuk` · *(micro-note: `Langsung dapat Dompet Utama · Tanpa kartu kredit`)*
-
-- **🇬🇧 English:**
-  - **Eyebrow Badge:** `✨ Built for Solo & Couples · Ad-Free · Offline-Ready PWA`
-  - **Headline (`H1`):** **Log Daily Expenses in 5 Seconds. Stay Tidy Solo, Stay Transparent Together.**
-  - **Subheadline:** Separate `Private`, `Partner View`, and `Shared` pockets without messy spreadsheets or lost self-chats. Start free forever—or unlock **1 Pro for 2 Accounts**.
-  - **Primary CTA:** `Start Free Now`
-  - **Secondary CTA:** `Sign In` · *(micro-note: `Includes Dompet Utama · No credit card required`)*
-
-### 1.2 Core Value Pillars (3 Cards)
-
-1. **⚡ `<5s` Catat Cepat (`Quick Log`)**
-   - **ID:** Ketuk `+` di tengah bawah, pakai chip **`+10rb` / `+25rb` / `+50rb` / `+100rb`**, keypad **`000`**, atau hitung langsung **`+`/`-`**. Tanggal selalu akurat zona waktu lokal Indonesia (WIB-safe).
-   - **EN:** Tap `+`, hit **`+10rb`–`+100rb`** chips, mobile **`000`** keypad, or inline **`+`/`-`** math. Local WIB dates stay accurate past midnight.
-2. **🛡️ Privasi Pocket 3-Tingkat (`3-Tier Pocket Privacy`)**
-   - **ID:** Pilih **`🔒 Pribadi`** (hanya kamu), **`👀 Pasangan Lihat`** (pasangan lihat saja, Pro), atau **`🤝 Bersama`** (catat berdua). Transfer dari pocket `Pribadi` ke `Bersama` otomatis disamarkan menjadi `"Transfer dari {Nama}"`.
-   - **EN:** Choose **`🔒 Private`**, **`👀 Partner View`** (Pro), or **`🤝 Shared`**. Cross-privacy transfers automatically mask the source pocket as `"Transfer dari {Name}"`.
-3. **🤝 `1 Pro = 2 Akun` + Bayar via Mayar (QRIS / VA)**
-   - **ID:** Terhubung di **`Mode Pasangan`**? Cukup satu orang langganan Pro, pasangan langsung aktif **`Pro · Ditanggung Pasangan`**. Bayar praktis pakai **QRIS, Virtual Account, atau E-Wallet** via Mayar.
-   - **EN:** Paired in **`Mode Pasangan`**? One Pro plan unlocks **`Pro · Ditanggung Pasangan`** for both accounts—payable via **QRIS, VA, or E-Wallet** on Mayar.
-
-### 1.3 3-Tier Privacy Comparison Table
-
-| Tingkat Privasi | Siapa Bisa Lihat | Siapa Bisa Catat / Edit | Muncul di Tab `Gabungan`? | Ketersediaan |
-|---|---|---|---|---|
-| **`🔒 Pribadi`** (*Private*) | Hanya Kamu | Hanya Kamu | **Tidak pernah** (dijaga di database) | **Free & Pro** |
-| **`👀 Pasangan Lihat`** (*Partner View*) | Kamu & Pasangan | Hanya Pemilik Pocket | **Ya** (hanya baca untuk pasangan) | **Pro** (`1 Pro = 2 Akun`) |
-| **`🤝 Bersama`** (*Shared*) | Kamu & Pasangan | Kamu & Pasangan | **Ya** (keduanya bisa catat) | **Free** (maks. 1) · **Pro** (Unlimited) |
-
-*Bonus privasi layar:* Ketuk tombol **`Rp` / `Hidden`** di bilah atas kapan saja untuk menyamarkan seluruh nominal menjadi **`Rp ••••••`**.
-
-### 1.4 Competitor Comparison Section
-
-> **Headline:** *Kenapa pindah dari catatan WA, Excel, atau aplikasi tracker lama?*
-
-| Kebutuhan Harian | `[BRAND_NAME]` | Chat WA / Notes | Excel / Google Sheets | Tracker Global / UMKM |
-|---|---|---|---|---|
-| Catat jajan QRIS `<5 detik` di HP | **Chip `+10rb..+100rb` + keypad `000`** | Cepat ngetik, tapi tidak bisa dijumlah otomatis | Kecil & ribet di layar HP | Banyak step / iklan / menu toko |
-| Privasi berdua (`Pribadi / Lihat / Bersama`) | **3 tingkat + transfer masking** | Tidak ada | Harus bikin 3 file/sheet manual | Semua terlihat atau tidak bisa sync pasangan |
-| Akurasi `Transfer` & `Refund / Cashback` | **Otomatis tidak menggelembungkan belanja** | Sering kehitung dua kali | Rumus gampang rusak | Sering mencampur refund ke pemasukan |
-| Harga ramah Indonesia (`1 Pro = 2 Akun`) | **Mulai Rp 0 · Mayar QRIS / VA** | Gratis tapi manual | Gratis tapi rawan lupa | Langganan USD mahal & bayar per akun |
-
-### 1.5 Pricing Section Copy (Locked Tiers + 200-Seat Founding Counter + Mayar)
-
-- **Section Headline (ID):** *Mulai Gratis. Upgrade Hanya Jika Butuh Pocket & Riwayat Tanpa Batas.*
-- **Section Subheadline (ID):** *Satu paket Pro otomatis berlaku untuk **2 akun** saat kamu terhubung dengan pasangan (`1 Pro = 2 Akun`).*
-
-1. **Free — Rp 0 / selamanya**
-   - **ID:** Untuk mulai disiplin catat harian sendiri atau coba 1 pocket bareng pasangan.
-   - Transaksi harian **Unlimited**
-   - Maks. **3 Pocket aktif** (maks. **1 `🤝 Bersama`**; sudah termasuk `Dompet Utama`)
-   - Privasi **`🔒 Pribadi`** & **`🤝 Bersama`**
-   - Maks. **3 Kategori custom**
-   - Grafik **`Ringkasan` 3 bulan terakhir**
-2. **Pro Bulanan (`Pro Monthly`) — Rp 29.000 / bulan** *(Promo Peluncuran · Normal Rp 39.000 / bulan)*
-   - **Semua fitur Free**, ditambah:
-   - **`1 Pro = 2 Akun`** (`Pro · Ditanggung Pasangan` via `Mode Pasangan`)
-   - **Unlimited Pocket** & **Unlimited `🤝 Bersama`**
-   - Privasi **`👀 Pasangan Lihat`** (`readonly`)
-   - **Unlimited Kategori custom**
-   - **`Ringkasan` Tahunan 12 bulan**, histori penuh & **Export `.xlsx`**
-3. **Pro Tahunan (`Pro Annual`) — Rp 249.000 / tahun** · Badge: **`Hemat 28%`** *(EN: `Save 28%`)*
-   - Seluruh fitur Pro untuk **2 akun** selama 12 bulan penuh (setara ~Rp 20.750/bulan, hemat 28% dari tarif promo bulanan & ~47% dari harga normal).
-4. **Founding Lifetime — Sekali Bayar (Dibatasi 200 Seat Total)**
-   - **Live Counter Copy:** `Tersisa {200 - lifetimeSeatsClaimed} dari 200 Founding Seat · Batch {1|2}`
-   - **Batch 1 (Seat 1–100):** **Rp 299.000** sekali bayar
-   - **Batch 2 (Seat 101–200):** **Rp 399.000** sekali bayar
-   - **Penjelasan jujur:** Setelah **200 seat** terpenuhi, akses Lifetime ditutup permanen dan hanya tersedia paket Bulanan/Tahunan.
-
-- **Payment & Safety Reassurance Line (ID):**
-  - *Bayar instan via **Mayar (QRIS, Virtual Account, E-Wallet)**. Pengingat perpanjangan muncul otomatis di **`H-3` dan `H-1`**. Jika berhenti berlangganan, **nol data dihapus**—pocket tambahan cukup masuk mode baca-saja (*read-only*) sampai kamu aktifkan Pro lagi.*
-
----
-
-## 2. Teaser Screenshot Shot-List & 30-Second Demo Script (`d4-4`)
-
-### 2.1 Capture Setup (Staging / `demoData.ts`)
-- **Viewport:** Chrome DevTools Device Toolbar -> **`390 x 844`** (iPhone 13/14 ratio, DPR `2x`), light cream theme (`#FFFBF7` / `#F7F2F4`).
-- **Account State:** Staging/Demo Couple mode (`Wahyu` & `Pasangan`) using realistic Indonesian entries (`Kopi susu & roti pagi`, `Belanja mingguan sayur & buah`, `Dana Liburan`). Note: Capture **both** normal (`Rp`) and masked (`Hidden`) for Shot 2.
-
-### 2.2 Six Must-Capture Screenshots
-
-| # | Screen / Modal | Exact UI Elements to Show in Frame | Marketing Purpose |
+### 1.2 3-Week Indonesia Launch Calendar
+| Window | Campaign Beat | Primary Channel | Hero Feature to Spotlight |
 |---|---|---|---|
-| **1** | **`Catat Cepat` (`QuickLogSheet`)** | Tab `Pengeluaran` aktif (`#E8677A`), chip `+10rb / +25rb / +50rb / +100rb`, mobile keypad `000` + `+`/`-`, kategori `🍽️ Makan`, tanggal hari ini | Proves `<5s` logging speed on mobile thumb-zone |
-| **2** | **`Beranda` (Couple Scope + `Rp / Hidden`)** | `TopBar` dengan switcher `Kamu / Pasangan / Gabungan` pada posisi `Gabungan`, tombol `Rp / Hidden`, kartu saldo gabungan, feed harian dengan badge nama pembuat (`· Pasangan`) | Shows clean couple transparency without spreadsheet clutter |
-| **3** | **`Pocket` (3-Tier Privacy & Dual Modes)** | Daftar pocket menampilkan ikon `🔒 Pribadi` (`Dompet Utama`), `👀 Pasangan Lihat` (`Harian` · Monthly Cap bar), `🤝 Bersama` (`Belanja Bulanan` + `Dana Liburan` Savings Goal progress) | Visualizes `Wallet`, `Monthly Cap`, `Savings Goal` & 3 privacy tiers |
-| **4** | **`Transfer` Cross-Privacy Hint** | Tab `Transfer` di `Catat Cepat`: `Dari Pocket: Dompet Utama (Pribadi)` -> `Ke Pocket: Dana Liburan (Bersama)` dengan kotak hint `"Privasi terjaga: Pasangan hanya melihat 'Transfer dari Wahyu'"` | Hero differentiator shot for privacy-conscious couples |
-| **5** | **`Ringkasan` (12-Month View + Category Drilldown)** | Toggle 12-bulan aktif, bar chart tren bulanan, perbandingan Month-over-Month (`MoM %`), daftar kategori dengan 1 kategori di-tap membuka transaksi detail, tombol export `.xlsx` | Demonstrates Pro analytics clarity |
-| **6** | **`Profil` (`Mode Pasangan` + `Upgrade Pro`)** | Kartu `Mode Pasangan` (`1 Pro = 2 Akun` / `Pro · Ditanggung Pasangan`) + Modal `Upgrade Pro` menampilkan 3 paket Mayar (`Rp 29.000`, `Rp 249.000 Hemat 28%`, `Founding Lifetime Batch 1 · 200 Seat`) | Converts Landing Page / Reels traffic directly to Mayar checkout |
-
-### 2.3 30-Second Vertical Demo Clip Script (Reels / TikTok `9:16`)
-
-- **0:00 – 0:04 (Hook):** Screen recording tapping `+` (`Catat Cepat`) -> tap `+25rb` -> tap `🍽️ Makan` -> `Simpan`.
-  - **Caption Overlay:** *"Catat pengeluaran 3 detik tanpa ngetik panjang."*
-  - **Voiceover (ID):** *"Stop catat pengeluaran di chat WA sendiri. Ini cara paling cepet nyatet jajan pakai [BRAND_NAME]."*
-- **0:04 – 0:11 (`<5s` Keypad & Math):** Show mobile `000` keypad + `18000+7000` inline math + `Refund / Cashback` toggle on `Pemasukan`.
-  - **Caption Overlay:** *"Chip +25rb, tombol 000, dan toggle Refund biar belanja bulanan nggak bengkak."*
-  - **Voiceover (ID):** *"Ada tombol 000, chip cepat, kalkulator langsung, plus toggle Refund biar cashback nggak bikin pengeluaran bulan ini salah hitung."*
-- **0:11 – 0:21 (3-Tier Privacy & Transfer Masking):** Switch to `Pocket` tab (`🔒 Pribadi`, `👀 Pasangan Lihat`, `🤝 Bersama`), then tap `TopBar` `Kamu -> Gabungan` and show `Pribadi -> Bersama` transfer hint.
-  - **Caption Overlay:** *"Privasi 3 tingkat: Pribadi tetap rahasia bahkan di mode Gabungan."*
-  - **Voiceover (ID):** *"Kalau pakai bareng pasangan, kamu bisa pisahin pocket Pribadi, Pasangan Lihat, dan Bersama. Transfer dari pocket Pribadi pun cuma tampil 'Transfer dari nama kamu'—nama pocketnya aman."*
-- **0:21 – 0:27 (`Ringkasan` & `Rp / Hidden`):** Tap `Rp / Hidden` mask -> jump to `Ringkasan` 12-month view + tap category drilldown.
-  - **Caption Overlay:** *"Mode Hidden buat di tempat umum + grafik Ringkasan."*
-  - **Voiceover (ID):** *"Lagi di kafe tinggal ketuk Hidden. Mau evaluasi bulanan tinggal buka Ringkasan atau export Excel."*
-- **0:27 – 0:30 (CTA & Founding Offer):** Show `Profil` -> `Upgrade Pro` (`1 Pro = 2 Akun`, Mayar QRIS/VA, Founding Lifetime 200 seat).
-  - **Caption Overlay:** *"Gratis selamanya (3 Pocket). Pro 1 akun untuk berdua · Batch 1 cuma 100 seat pertama."*
-  - **Voiceover (ID):** *"Mulai gratis sekarang di [DOMAIN_URL]. Satu Pro berlaku buat berdua, dan slot Founding Lifetime cuma 200 seat total."*
+| **Dec 15 – Dec 20** | **Private Beta & Seed Testimonials** (first 20–30 users) | WhatsApp / Telegram DMs | `<5s` QuickLog + Nusantara Calm UI + Icon Studio (62+ icons & Monograms) |
+| **Dec 21 – Dec 24** | **Soft Launch & Founder Story** (open Batch 1 Founding 100 seats) | Threads, X (Fintwit ID), LinkedIn | Freedom Runway + Aman Jajan Hari Ini + `1 Pro = 2 Akun` (Rp 299rb) |
+| **Dec 25 – Dec 28** | **"Ritual Gajian Desember" Push** *(Peak Conversion)* | TikTok, IG Reels, Threads | 10-Second Ritual Gajian Split + Savings Rate & 5–6% RDPU/SBN Compounding |
+| **Dec 29 – Jan 5** | **"Resolusi Keuangan 2027" + Anti-Paylater Wave** | IG Carousel, TikTok, Reels | 6 Indonesian Sinking Fund Templates + 5-Minute Money Date (Couples) |
 
 ---
 
-## 3. Five Ready-to-Publish Launch Posts (`d6-3`, `d7-3`)
+## 2. Landing Page Copy Pack (`d3-4`)
 
-### Post 1: TikTok / Instagram Reels (Pain-Point Hook + Product Demo)
-- **Format:** 35s vertical video (follow Section 2.3 screen recording + talking head/voiceover)
-- **On-Screen Hook (0–3s):** *"Capek nyatet pengeluaran di chat WA terus lupa dijumlahin? Sama."*
-- **Script:**
-  > "Dulu aku sama pasangan nyatet pengeluaran di spreadsheet sama grup WA berdua—ujung-ujungnya males buka karena lama. Akhirnya aku bikin **[BRAND_NAME]**: sekali buka tinggal tekan `+`, pilih `+25rb` atau tombol `000`, beres di bawah 5 detik.
-  > Yang paling penting: kalau dipakai berdua pasangan, uangmu nggak harus dibuka semua. Ada 3 pocket: **Pribadi** (nggak bakal muncul di tab Gabungan), **Pasangan Lihat**, sama **Bersama**.
-  > Mulai gratis dapat transaksi unlimited dan 3 pocket. Kalau mau upgrade Pro, **1 langganan Pro otomatis aktif buat 2 akun**, dan sekarang lagi buka **Founding Lifetime cuma 200 seat** (Batch 1 Rp 299rb sekali bayar, bisa QRIS). Cek link di bio!"
+### 2.1 Hero Section (ID & EN)
+- **🇮🇩 Bahasa Indonesia (Default):**
+  - **Headline (`H1`):** **Catat pengeluaran dalam 5 detik. Kelola pocket bareng pasangan tanpa kehilangan privasi.**
+  - **Subheadline:** Dirancang khusus Rupiah dengan kalkulator cepat (`+000`), Freedom Runway, Ritual Gajian 10 detik, 3 level privasi Pocket (`Pribadi`, `Baca-Saja`, `Bersama`), pembayaran QRIS/VA, dan PWA offline.
+  - **Primary CTA:** `Mulai Gratis Sekarang`
+  - **Secondary CTA:** `Sudah punya akun? Masuk`
+- **🇬🇧 English:**
+  - **Headline (`H1`):** **Log expenses in 5 seconds. Share pockets with your partner without losing privacy.**
+  - **Subheadline:** Built for Indonesian Rupiah with a calculator keypad, Freedom Runway, 10-second Payday Split, 3-tier Pocket privacy (`Private`, `Read-Only`, `Shared`), QRIS/VA billing, and offline-ready PWA.
+  - **Primary CTA:** `Start Free Now`
+  - **Secondary CTA:** `I already have an account`
+
+### 2.2 Core Value Pillars (4 Angles)
+1. **⚡ `<5s` Catat Cepat + Smart Ordering:** Chip `+10rb` s/d `+100rb`, mobile `000` keypad, kalkulator `+`/`-`, toggle `Refund / Cashback`, dan kategori paling sering otomatis naik ke depan.
+2. **🧭 Psychology of Money Built-In:** **Freedom Runway** (*aman X bulan tanpa gaji*), **Aman Jajan Hari Ini** (pace harian anti-boncos), **Ritual Gajian 10 Detik**, **Savings Rate + proyeksi 5–6% RDPU/SBN**, **6 Template Sinking Fund**, dan tag refleksi privat (`Puas` / `Biasa` / `Impulsif`).
+3. **🛡️ Privasi Pasangan 3-Tingkat + `1 Pro = 2 Akun`:** `Pribadi`, `Pasangan Lihat` (Pro), dan `Bersama` + transfer lintas-privasi tersamarkan (`"Transfer dari {Nama}"`) + **5-Minute Money Date** + **Private Jajan Pocket**.
+4. **🎨 Creative Icon Studio:** 62+ ikon vektor siap cari (ID/EN), mode **Monogram** (`KO`, `BP`, `GY`), emoji bebas, dan 12 warna Nusantara Calm untuk mempersonalisasi tiap kategori & pocket.
+
+### 2.3 Competitor Comparison Table
+| Kebutuhan Harian | `[BRAND_NAME]` | Chat WA / Notes | Excel / Sheets | Tracker Lama / UMKM |
+|---|---|---|---|---|
+| Catat jajan QRIS `<5 detik` | **Chip `+10rb–100rb` + `000` + Smart Order** | Cepat ketik, susah rekap | Sempit di layar HP | Penuh iklan & menu berat |
+| Motivasi nabung (*Psychology of Money*) | **Freedom Runway + Aman Jajan + Ritual Gajian** | Tidak ada | Harus bikin rumus sendiri | Cuma daftar merah bikin stres |
+| Privasi pasangan (`Pribadi / Lihat / Bersama`) | **3 tingkat + transfer masking + Money Date** | Tidak ada | Harus pisah 3 file | Semua terbuka / tidak sync |
+| Personalisasi visual | **62+ Ikon Vektor + Monogram + Nusantara Calm** | Polos | Polos | Emoji OS jadul |
+| Harga Indonesia (`1 Pro = 2 Akun`) | **Mulai Rp 0 · Mayar QRIS / VA (tanpa auto-debit)** | Gratis manual | Gratis manual | Langganan USD / per akun |
+
+### 2.4 Locked Pricing Tiers (Mayar QRIS / VA / E-Wallet)
+- **Free — Rp 0 / selamanya:** Unlimited transaksi, 3 Pocket aktif (maks. 1 `Bersama`), 3 kategori custom, grafik 3 bulan terakhir.
+- **Pro Bulanan — Rp 29.000 / 30 hari** *(Promo Peluncuran · Normal Rp 39.000)*: `1 Pro = 2 Akun`, unlimited Pocket & kategori custom, `Pasangan Lihat`, grafik 12 bulan, export `.xlsx`.
+- **Pro Tahunan — Rp 249.000 / tahun** *(Hemat 47% dari harga normal / 28% dari promo)*.
+- **Founding Lifetime — Dibatasi 200 Seat Total:** Batch 1 (Seat 1–100) **Rp 299.000** sekali bayar · Batch 2 (Seat 101–200) **Rp 399.000** sekali bayar · `1 Pro = 2 Akun` selamanya.
+- **Safety Reassurance:** Pengingat halus `H-3` & `H-1` tanpa auto-debit diam-diam. Jika Pro habis, **nol data dihapus**—pocket tambahan masuk mode baca-saja (*non-destructive soft-downgrade*).
+
+---
+
+## 3. Updated Teaser Screenshot Shot-List & 30s Demo Script (`d4-4`)
+
+### 3.1 Capture Setup
+- **Viewport:** Chrome DevTools `390 x 844` (mobile, DPR `2x`) + `1280 x 800` (desktop hero), **Nusantara Calm** theme (`#F7F7F5` Warm Stone canvas, `#FFFFFF` cards, `#0F766E` Deep Teal-Emerald accent).
+
+### 3.2 Seven Must-Capture Screenshots
+| # | Screen / Modal | Exact UI Elements to Show | Marketing Purpose |
+|---|---|---|---|
+| **1** | **`Beranda` + Freedom Runway** | Kartu **Freedom Runway** (`aman X,X bulan · 1→3→6→12 bln`), tombol `Rp / Hidden`, feed harian dengan ikon vektor modern & tag refleksi | Proves "progress engine", not guilt tracker |
+| **2** | **`Catat Cepat` (`QuickLogSheet`)** | Mode tenang Nusantara Calm: tab Pengeluaran/Pemasukan/Transfer, chip `+10rb–100rb`, kategori ikon vektor (Smart Ordered), tag `Puas / Biasa / Impulsif`, tombol `Simpan` teal | Proves `<5s` calm logging without visual noise |
+| **3** | **`Ritual Gajian` Modal** | Input nominal gaji → preview split `50% Kebutuhan / 20% Darurat / 15% Investasi / 15% Jajan` → 1 tombol eksekusi atomik | Hero shot for **Dec 25 Payday** push |
+| **4** | **`Pocket` + Aman Jajan + Sinking Funds** | Pocket cards dengan ikon vektor, badge **Aman Rp X/hari · sisa Y hari**, 3 level privasi, dan strip **6 Template Sinking Fund** (*Lebaran, STNK, Kondangan, Qurban, Servis, Sekolah*) | Anti-Paylater & daily pacing proof |
+| **5** | **`Icon Studio` Picker** | Modal Create/Edit Pocket atau Kategori menampilkan Live Preview + 62+ ikon vektor + tab **Monogram (`KO`, `GY`)** + 12 warna Nusantara Calm | Creative & aesthetic differentiator |
+| **6** | **`Ringkasan` (Savings Rate + Compounding + Money Date)** | Kartu **Savings Rate (%) + proyeksi 1/3/5 thn (5% RDPU / 6% SBN)**, grafik 12 bulan + drilldown kategori, dan kartu **5-Minute Money Date** | High-value Pro analytics & Couple Mode proof |
+| **7** | **Landing Pricing (`1 Pro = 2 Akun`)** | 4 kartu pricing tenang (hanya **Founding Lifetime 200 Seat** beraksen teal) + progress bar kursi | Direct conversion to Mayar QRIS/VA |
+
+### 3.3 30-Second Vertical Demo Script (TikTok / Reels `9:16` — Dec 25 Payday Edition)
+- **0:00 – 0:04 (Hook):** Tap `+` → `+25rb` → pilih ikon vektor `Kopi` → tap `Puas` → `Simpan`.
+  - **Overlay:** *"Catat jajan 3 detik + tahu mana pengeluaran yang beneran bikin puas."*
+- **0:04 – 0:11 (Ritual Gajian):** Buka **Ritual Gajian** → ketik gaji `8.000.000` → lihat split 50/20/15/15 → tap `Bagi Sekarang`.
+  - **Overlay:** *"Ritual Gajian 10 detik: sekali klik, gaji langsung terbagi ke semua pocket."*
+- **0:11 – 0:18 (Freedom Runway & Aman Jajan):** Tunjukkan kartu **Freedom Runway** (*"Kamu aman 3,4 bulan"*) + badge **Aman Rp 115rb/hari** di tab `Pocket` + template **Lebaran / Pajak STNK**.
+  - **Overlay:** *"Bukan cuma nyatat boros—tapi ngukur berapa bulan kamu aman tanpa gaji."*
+- **0:18 – 0:25 (Couple Privacy & Icon Studio):** Tunjukkan 3 level privasi (`Pribadi`, `Pasangan Lihat`, `Bersama`), **5-Minute Money Date**, dan 2 detik ganti ikon pakai **Monogram / 62+ Ikon Vektor**.
+  - **Overlay:** *"Bareng pasangan tetap punya privasi + 1 Pro berlaku untuk 2 akun."*
+- **0:25 – 0:30 (CTA):** Tunjukkan Founding Lifetime counter (`200 Seat · Batch 1 Rp 299rb · QRIS/VA`).
+  - **Overlay:** *"Gratis selamanya untuk mulai. Batch 1 Founding cuma 100 kursi pertama — link di bio."*
+
+---
+
+## 4. Ready-to-Publish Launch Posts (Dec 2026 – Jan 2027)
+
+### Post 1: TikTok / Instagram Reels — Dec 25 Payday ("Ritual Gajian 10 Detik")
+- **On-Screen Hook (0–3s):** *"Gaji baru masuk tanggal 25, tanggal 5 udah nggak tahu ke mana? Coba ritual 10 detik ini."*
 - **Caption:**
-  > Nyatet jajan gak boleh lebih lama dari bayar QRIS-nya ⚡
+  > Gajian nggak harus numpang lewat 💸
   >
-  > Kenalin **[BRAND_NAME]** — pencatat pengeluaran harian `<5 detik` untuk dipakai sendiri maupun berdua pasangan:
-  > ✅ Chip cepat `+10rb` s/d `+100rb` + keypad `000`
-  > ✅ Privasi pocket 3 lapis: `🔒 Pribadi`, `👀 Pasangan Lihat`, `🤝 Bersama`
-  > ✅ Transfer dari `Pribadi` -> `Bersama` tetap menjaga nama pocket pribadimu
-  > ✅ Gratis selamanya (unlimited transaksi, 3 Pocket)
-  > ✅ Upgrade Pro? **1 Pro = 2 Akun**, bayar via QRIS / VA (Mayar)
+  > Di **[BRAND_NAME]**, begitu gaji masuk cukup jalankan **Ritual Gajian 10 Detik**: masukin nominal gaji, otomatis kebagi ke pocket Kebutuhan, Dana Darurat, Investasi, dan Jajan Bebas dalam sekali klik.
   >
-  > Slot **Founding Lifetime dibatasi 200 seat** (Batch 1 Rp 299rb sekali bayar). Cobain gratis sekarang di [DOMAIN_URL] 👆
-- **Hashtags:** `#keuanganrumahtangga #catatpengeluaran #budgetingindonesia #keuanganpasangan #personalfinanceid #aplikasikeuangan`
+  > Bonus fitur yang bikin nagih nabung (terinspirasi *The Psychology of Money*):
+  > ✅ **Freedom Runway** — lihat berapa bulan kamu aman tanpa gaji
+  > ✅ **Aman Jajan Hari Ini** — batas harian yang kalem, nggak bikin stres
+  > ✅ **6 Template Sinking Fund** — Lebaran, Pajak STNK, Kondangan, Servis (anti-Paylater!)
+  > ✅ **Icon Studio** — 62+ ikon vektor & Monogram biar tampilan rapi kayak fintech modern
+  > ✅ **1 Pro = 2 Akun** — bayar sekali via QRIS/VA, pasangan langsung ikut Pro
+  >
+  > Mulai gratis sekarang di [DOMAIN_URL] · Founding Lifetime Batch 1 (Rp 299rb sekali bayar, kuota total 200 seat) masih dibuka 👆
+- **Hashtags:** `#gajian #budgetingindonesia #danadarurat #keuanganpasangan #psychologyofmoney #personalfinanceid #antipaylater`
 
 ---
 
-### Post 2: Threads / X Launch Thread (5 Posts)
+### Post 2: Threads / X Launch Thread (5 Posts — "Psychology of Money" Angle)
 - **Post 1/5:**
-  > Baru aja rilis soft launch **[BRAND_NAME]** — aplikasi catat pengeluaran harian `<5 detik` buat kamu yang pengen cashflow rapi (sendiri atau bareng pasangan) tanpa ribet spreadsheet.
+  > Kebanyakan aplikasi pencatat keuangan ditinggalin setelah minggu ke-2 karena rasanya kayak PR + bikin merasa bersalah tiap lihat angka merah.
   >
-  > Link coba gratis langsung: [DOMAIN_URL] 🧵👇
+  > Aku bangun **[BRAND_NAME]** dengan pendekatan beda—terinspirasi *The Psychology of Money*, dibuat khusus untuk pengguna Indonesia (sendiri atau berdua pasangan).
+  >
+  > Coba gratis di [DOMAIN_URL] 🧵👇
 - **Post 2/5:**
-  > Masalah utama kebanyakan tracker keuangan di HP: ngebukanya aja berat, apalagi kalau dipakai berdua pasangan semua saldo malah kecampur.
-  >
-  > Di [BRAND_NAME], ketuk `+` langsung keluar chip `+10rb / +25rb / +50rb / +100rb` + keypad `000` + hitung `+`/`-`. Jam `00:15 WIB` pun tanggalnya tetap akurat hari ini, nggak geser ke kemarin.
+  > Alih-alih cuma nunjukin "kamu boros berapa", **[BRAND_NAME]** fokus ke rasa tenang & progres:
+  > • **Freedom Runway:** otomatis hitung *"kamu aman X,X bulan tanpa gaji"* dari pocket likuid ÷ rata-rata belanja 3 bulan.
+  > • **Aman Jajan Hari Ini:** hitung batas aman harian dari sisa budget; kalau hari ini keblasan, besok otomatis dikalibrasi dengan tenang.
 - **Post 3/5:**
-  > Untuk pasangan, ada 3 tingkat privasi Pocket:
-  > 🔒 **Pribadi** — selamanya cuma kamu yang lihat (hilang total dari mode `Gabungan`)
-  > 👀 **Pasangan Lihat** — pasangan boleh pantau, nggak bisa ubah (Pro)
-  > 🤝 **Bersama** — patungan & catat berdua
+  > Pas tanggal 25–1, ada **Ritual Gajian 10 Detik** buat langsung split gaji ke beberapa pocket sekaligus, plus **6 Template Sinking Fund Indonesia** (*Lebaran/Mudik, Pajak STNK, Kondangan, Qurban, Servis, Sekolah*) supaya pengeluaran tahunan nggak lagi maksa pakai Paylater.
   >
-  > Transfer dari `Pribadi` ke `Bersama`? Pasangan cuma lihat `"Transfer dari Nama Kamu"`.
+  > Di `Ringkasan`, **Savings Rate (%)** langsung disandingkan dengan proyeksi 1/3/5 tahun di benchmark konservatif 5–6% (RDPU/SBN).
 - **Post 4/5:**
-  > Paket **Gratis** udah dapet:
-  > • Transaksi harian **unlimited**
-  > • **3 Pocket** aktif (maks. 1 `Bersama`)
-  > • 3 kategori custom + grafik `Ringkasan` 3 bulan terakhir
-  >
-  > Kalau butuh unlimited pocket, tampilan 12 bulan & export `.xlsx`: **1 Pro berlaku untuk 2 Akun** (`Pro · Ditanggung Pasangan`).
+  > Buat pasangan: transparansi nggak boleh ngilangin privasi.
+  > • 3 level Pocket: **Pribadi** (hilang total dari tab Gabungan), **Pasangan Lihat**, & **Bersama**
+  > • Transfer dari `Pribadi → Bersama` otomatis disamarkan jadi `"Transfer dari {Nama}"`
+  > • **5-Minute Money Date** bulanan + **Private Jajan Pocket** masing-masing
+  > • **Tag Refleksi privat** (`Puas` / `Biasa` / `Impulsif`) — cuma kamu yang bisa lihat!
 - **Post 5/5:**
-  > Harga promo peluncuran via Mayar (QRIS / VA / E-Wallet):
-  > • Pro Bulanan: Rp 29rb/bln *(normal Rp 39rb)*
-  > • Pro Tahunan: Rp 249rb/thn *(Hemat 28%)*
-  > • **Founding Lifetime (dibatasi 200 seat):** Batch 1 (1–100) **Rp 299rb** sekali bayar, Batch 2 (101–200) Rp 399rb.
+  > Tampilan tenang (**Nusantara Calm**), tanpa iklan, bisa di-install offline PWA, plus **Icon Studio** (62+ ikon vektor + Monogram).
   >
-  > Feedback langsung dari pengguna batch awal sangat ditunggu! 👉 [DOMAIN_URL]
+  > Paket **Gratis** dapat transaksi unlimited + 3 Pocket. Kalau mau Pro (unlimited pocket, 12-bulan, Excel): **1 Pro = 2 Akun**, bayar via **Mayar QRIS/VA** tanpa auto-debit:
+  > • Bulanan Rp 29rb *(normal Rp 39rb)* · Tahunan Rp 249rb
+  > • **Founding Lifetime (dibatasi 200 seat):** Batch 1 Rp 299rb sekali bayar.
+  >
+  > Cobain buat Resolusi Keuangan 2027 & kasih feedback jujur ya 👉 [DOMAIN_URL]
 
 ---
 
-### Post 3: Instagram Carousel (7 Slides)
-- **Slide 1 (Cover):** *Capek nyatet pengeluaran di chat WA & Excel yang ujungnya mangkrak?* -> **Kenalan dengan [BRAND_NAME]: Catat 5 Detik, Sendiri atau Berdua.**
-- **Slide 2 (Speed):** *Log jajan lebih cepat dari scan QRIS* — Screenshot #1 (`Catat Cepat` + chip `+25rb` + `000` keypad + `+`/`-` math).
-- **Slide 3 (3-Tier Privacy):** *Bareng pasangan tapi privasi tetap aman* — Screenshot #3 (`🔒 Pribadi`, `👀 Pasangan Lihat`, `🤝 Bersama`) + penjelasan singkat `Gabungan` tidak pernah mengintip pocket `Pribadi`.
-- **Slide 4 (Smart Math & Transfer):** *Transfer antar pocket nggak bikin pengeluaran membengkak* — Screenshot #4 (`"Transfer dari {Nama}"`) + fitur toggle `Refund / Cashback`.
-- **Slide 5 (Insights & Safety):** *Dari Ringkasan 12 Bulan sampai Mode `Rp / Hidden`* — Screenshot #5 (`Ringkasan` + `.xlsx` export) + highlight tombol mata `Hidden` untuk buka aplikasi di tempat umum.
-- **Slide 6 (Free vs Pro `1 Pro = 2 Akun`):** *Mulai Gratis. 1 Pro = 2 Akun.* — Free (unlimited tx, 3 Pockets max 1 Shared) vs Pro (Bulanan Rp 29rb promo, Tahunan Rp 249rb `Hemat 28%`, **Founding Lifetime 200 seat** Batch 1 Rp 299rb via Mayar QRIS/VA).
-- **Slide 7 (CTA):** *Cobain gratis dalam 90 detik di [DOMAIN_URL]* — Simpan & bagikan ke pasangan atau teman budgeter kamu!
+### Post 3: Instagram Carousel (7 Slides — "Resolusi Keuangan 2027")
+- **Slide 1 (Cover):** *Resolusi 2027: Berhenti nyatat pengeluaran yang bikin stres.* → **Kenalin [BRAND_NAME]: Catat 5 Detik, Bangun Freedom Runway.**
+- **Slide 2 (Freedom Runway):** *Bukan cuma saldo—tahu berapa bulan kamu aman tanpa gaji* (Screenshot #1: Freedom Runway `1 → 3 → 6 → 12 bln`).
+- **Slide 3 (Ritual Gajian + Sinking Funds):** *Split gaji 10 detik + siapin dana Lebaran & STNK tanpa Paylater* (Screenshot #3 & #4).
+- **Slide 4 (Daily Safe-to-Spend & Reflection):** *Tahu "Aman Jajan Hari Ini" + bedain belanja Puas vs Impulsif* (Screenshot #2).
+- **Slide 5 (Couple Mode):** *Atur uang berdua tanpa drama: 3 level privasi + 5-Minute Money Date* (Screenshot #6).
+- **Slide 6 (Icon Studio & Calm UI):** *Bukan emoji jadul — 62+ ikon vektor, Monogram (`KO`, `GY`), bebas iklan, jalan offline* (Screenshot #5).
+- **Slide 7 (Offer & CTA):** *Mulai Gratis. 1 Pro = 2 Akun (Mayar QRIS/VA). Founding Lifetime cuma 200 seat (Batch 1 Rp 299rb).* → `[DOMAIN_URL]`
 
 ---
 
 ### Post 4: WhatsApp / Telegram Community Soft-Launch Post
-> Halo teman-teman! Izin share project yang baru aja aku buka untuk soft launch: **[BRAND_NAME]** ([DOMAIN_URL]).
+> Halo teman-teman! Menjelang gajian Desember & tahun baru, izin share project yang baru aja aku rilis: **[BRAND_NAME]** ([DOMAIN_URL]).
 >
-> Awalnya aku bikin karena capek nyatet pengeluaran di spreadsheet & chat WA yang susah direkap. Jadilah web-app ringan (bisa di-install ke Home Screen Android/iPhone & jalan offline) dengan fokus:
-> 1. **Catat `<5 detik`**: tinggal klik chip `+10rb / +25rb / +50rb / +100rb` atau keypad `000`, support hitung `+`/`-` & toggle `Refund / Cashback`.
-> 2. **Bisa sendiri atau mode pasangan**: pakai kode undangan 6 karakter di `Profil`. Bisa atur mana pocket **`Pribadi`**, **`Pasangan Lihat`**, dan **`Bersama`**.
-> 3. **Gratisnya lega**: transaksi unlimited, 3 pocket (maks. 1 Bersama), 3 kategori custom, grafik 3 bulan terakhir.
+> Ini web-app pencatat keuangan ringan (bisa di-install ke Home Screen HP & jalan offline, tanpa iklan) yang fokus bikin kebiasaan nabung terasa tenang:
+> 1. **Catat `<5 detik`** + kategori paling sering otomatis naik ke depan + **62+ ikon vektor & Monogram**.
+> 2. **Fitur *Psychology of Money*:** hitung **Freedom Runway** (berapa bulan aman tanpa gaji), **Aman Jajan Hari Ini**, **Ritual Gajian 10 Detik**, **6 Template Sinking Fund** (Lebaran, STNK, Kondangan, Qurban, Servis, Sekolah), dan proyeksi **Savings Rate** 5–6% RDPU/SBN.
+> 3. **Cocok sendiri maupun pasangan:** 3 level privasi Pocket (`Pribadi`, `Pasangan Lihat`, `Bersama`), **5-Minute Money Date**, dan **1 Pro berlaku untuk 2 akun** via Mayar QRIS/VA.
 >
-> Kalau ada yang mau upgrade ke Pro (unlimited pocket, grafik 12 bulan, export `.xlsx`), **1 akun Pro otomatis mengaktifkan pasangan juga (`1 Pro = 2 Akun`)** dan pembayarannya pakai **QRIS / VA via Mayar**. Ada **Founding Lifetime Batch 1 (Rp 299rb sekali bayar, kuota total cuma 200 seat)**.
->
-> Boleh banget dicoba gratis & kasih masukan jujur kalau nemu bug atau UI yang kurang pas ya 🙏
+> Gratis selamanya untuk mulai (unlimited transaksi + 3 Pocket). Ada **Founding Lifetime Batch 1 (Rp 299rb sekali bayar, kuota 200 seat total)**. Boleh banget dicoba & kasih feedback jujur ya 🙏
 
 ---
 
-### Post 5: Personal Founder Story (Threads / LinkedIn / Blog Mini)
-> **Dari catatan keuangan pribadi berdua -> jadi SaaS untuk pasangan & solo budgeter di Indonesia.**
+### Post 5: Founder Story (Threads / LinkedIn — "Kenapa Tracker Keuangan Gagal di Minggu ke-2")
+> **Kenapa 80% orang berhenti nyatat pengeluaran di minggu kedua—dan cara kami mendesain ulang [BRAND_NAME].**
 >
-> Beberapa waktu lalu, aku dan pasangan pakai tool internal sederhana buat nyatet pengeluaran harian dan anggaran (*pocket*) persiapan keuangan kami. Masalahnya klasik: begitu pindah ke aplikasi tracker yang ada di App Store/Play Store, pilihannya cuma dua—terlalu ribet buat nyatet jajan Rp 20 ribuan, atau kalau dipakai berdua **semua dompet pribadi ikut terbuka** tanpa batas yang jelas.
+> Awalnya aku bikin tool pencatat keuangan sederhana untuk dipakai sendiri & bareng pasangan. Begitu dites lebih luas, aku sadar masalah terbesarnya bukan kurang fitur—tapi **psikologi**.
 >
-> Dari situ aku bangun ulang semuanya dari nol menjadi **[BRAND_NAME]** dengan arsitektur multi-tenant yang aman dan aturan main sederhana:
-> - **Kecepatan di atas segalanya:** `Catat Cepat` harus selesai di bawah 5 detik, termasuk di jam `00:15 WIB` tanpa bug tanggal UTC.
-> - **Privasi adalah hak, bahkan untuk pasangan:** Setiap pocket punya kontrol akses `Pribadi`, `Pasangan Lihat`, atau `Bersama`, lengkap dengan penyamaran transfer lintas-privasi (`"Transfer dari {Nama}"`) dan tombol `Rp / Hidden`.
-> - **Pricing yang masuk akal buat Indonesia:** Paket Free punya transaksi unlimited & 3 pocket; kalau upgrade Pro (Rp 29rb promo/bln, Rp 249rb/thn, atau Founding Lifetime Rp 299rb Batch 1 dari total 200 seat via Mayar QRIS/VA), **1 langganan langsung aktif untuk 2 akun**.
+> Aplikasi keuangan sering terasa seperti ruang sidang: penuh warna merah, penuh iklan, dan kalau dipakai pasangan semua dompet pribadi jadi terasa diawasi.
 >
-> Hari ini **[BRAND_NAME]** resmi masuk fase **Soft Launch** di [DOMAIN_URL]. Kalau kamu lagi cari cara paling ringan merapikan cashflow harian—sendiri atau berdua—coba pakai 3 hari dan beri tahu aku bagian mana yang paling ngebantu (atau paling nyebelin).
+> Jadi kami rombak total **[BRAND_NAME]** dengan 3 prinsip:
+> 1. **Tenang secara visual (Nusantara Calm 60-30-10):** Tidak ada iklan, tidak ada warna teriak, dan ikon vektor/Monogram yang rapi.
+> 2. **Mengukur kebebasan, bukan rasa bersalah:** Menghitung **Freedom Runway** (bulan aman tanpa gaji), **Aman Jajan Hari Ini**, **Ritual Gajian 10 Detik**, dan **Sinking Fund** anti-Paylater.
+> 3. **Harga jujur untuk Indonesia:** Gratisnya lega (unlimited transaksi, 3 Pocket). Upgrade Pro via Mayar QRIS/VA tanpa auto-debit diam-diam, dan **1 Pro otomatis mengaktifkan 2 akun pasangan**.
+>
+> Menjelang 2027, **[BRAND_NAME]** sudah live di [DOMAIN_URL] dengan kuota **Founding Lifetime 200 seat** (Batch 1 Rp 299rb). Coba 3 hari dan kasih tahu fitur mana yang paling membantu (atau paling perlu diperbaiki)!
 
 ---
 
-## 4. Beta Tester DM Invite Templates & Outreach Tracker (`d6-3`)
+## 5. Beta Tester DM Invite Templates & Outreach Tracker (`d6-3`)
 
-### 4.1 Three Personalized DM Templates (Bahasa Indonesia)
+### 5.1 Personalized DM Templates (Bahasa Indonesia)
+1. **Template A — Pasangan Tunangan / Baru Menikah:**
+   > Halo [Nama]! Menjelang tahun baru biasanya mulai rapihin pos keuangan berdua ya? Aku baru rilis **[BRAND_NAME]** ([DOMAIN_URL])—web app ringan buat catat `<5 detik`, misahin pocket **`Pribadi`** vs **`Bersama`**, plus rekap bulanan **5-Minute Money Date** biar diskusi uang berdua tetap santai. Gratisnya udah dapat 3 pocket & unlimited transaksi (dan kalau mau Pro, 1 akun langsung aktif berdua). Mau cobain 3–5 hari sama pasangan & kasih feedback jujur?
+2. **Template B — Pasangan Dual-Income:**
+   > Hai [Nama], kepikiran kamu & [Nama Pasangan] nih! Kalian biasa atur patungan & tabungan pakai apa? Aku baru launch **[BRAND_NAME]** ([DOMAIN_URL])—ada 3 level privasi pocket (**Pribadi**, **Pasangan Lihat**, **Bersama**), transfer pribadi tetap tersamarkan, plus **Private Jajan Pocket** biar masing-masing tetap punya ruang bebas. Boleh minta tolong test-drive sebentar & kasih masukan?
+3. **Template C — Solo Worker / Anti-Paylater (Gajian Desember):**
+   > Halo [Nama]! Pas banget nih bentar lagi gajian Desember & tahun baru. Aku baru rilis **[BRAND_NAME]** ([DOMAIN_URL])—bukan cuma catat pengeluaran `<5 detik`, tapi langsung ngitung **Freedom Runway** (berapa bulan aman tanpa gaji), **Ritual Gajian 10 Detik**, sama template **Sinking Fund** (Lebaran, STNK, Servis). Tanpa iklan & jalan offline. Boleh cobain 2 menit dan kasih tahu kesan pertamanya?
+4. **Template D — Follow-Up 48 Jam:**
+   > Hai [Nama], makasih ya udah nyobain [BRAND_NAME]! Boleh tanya 2 hal singkat: (1) Pas nyoba catat pertama kali atau buka Icon Studio / Ritual Gajian, ada yang bikin bingung nggak? (2) Fitur apa yang paling kamu suka atau paling pengen ditambah buat 2027? 🙏
 
-1. **Template A — Pasangan Tunangan / Baru Menikah (*Engaged / Newlywed Couple*)**
-   > Halo [Nama]! Lagi sibuk siapin urusan nikah/rumah tangga ya? Aku baru aja rilis **[BRAND_NAME]** ([DOMAIN_URL])—web app ringan buat nyatet pengeluaran harian `<5 detik` & misahin pos **`Pribadi`** vs **`Bersama`** biar urusan patungan nggak campur aduk di spreadsheet. Gratisnya udah dapat 3 pocket & transaksi unlimited (dan kalau mau Pro, 1 akun langsung aktif berdua). Mau cobain 3–5 hari sama pasangan terus kasih feedback jujur ke aku? Nanti aku kasih akses prioritas / bantu setup kalau butuh!
-
-2. **Template B — Pasangan Dual-Income (*Working Couple*)**
-   > Hai [Nama], kepikiran kamu & [Nama Pasangan] nih! Kalian biasanya nyatet pengeluaran bulanan atau patungan pakai apa? Aku baru launch **[BRAND_NAME]** ([DOMAIN_URL]). Beda dari tracker lain, di sini ada 3 mode pocket: **`Pribadi`** (pasangan nggak bisa lihat sama sekali), **`Pasangan Lihat`** (transparan tapi read-only), dan **`Bersama`** (catat bareng), plus tombol **`Hidden`** buat nutup nominal. Boleh minta tolong test-drive sebentar & info kalau ada alur yang masih kurang pas?
-
-3. **Template C — Solo Budgeter (Pindahan Excel / Catatan WA)**
-   > Halo [Nama]! Inget dulu kamu suka ngerapihin budget pakai Excel/Notes WA ya? Aku baru soft launch **[BRAND_NAME]** ([DOMAIN_URL])—fokusnya nyatet `<5 detik` di HP (ada tombol `000`, chip `+25rb`, hitung `+`/`-`, sama `Refund / Cashback` biar saldo & pengeluaran bulanan nggak meleset). Bisa di-install kayak app biasa di HP & jalan offline. Boleh cobain 2 menit dan kasih tahu kesan pertamanya?
-
-4. **Template D — Follow-Up Setelah 48 Jam (`Feedback Prompt`)**
-   > Hai [Nama], makasih ya udah nyobain [BRAND_NAME]! Boleh tanya 2 hal singkat aja: (1) Waktu nyatet pertama kali, ada yang bikin bingung atau kerasa lambat nggak? (2) Fitur atau info apa yang kamu harap ada di halaman `Pocket` atau `Ringkasan`? Masukan jujur kamu ngebantu banget buat update minggu ini 🙏
-
-### 4.2 Target Segment Outreach Tracker (15 Slots — Ready to Populate)
-
+### 5.2 Target Segment Outreach Tracker (15 Slots)
 | # | Target Segment | Archetype / Profile | Template | Contact Handle / Channel | Date Sent | Signed Up? | Top Feedback / Friction |
 |---|---|---|---|---|---|---|---|
-| 1 | Engaged Couple | Sedang siapin budget rumah/nikah | Template A | `@...` (WA / IG) | `[YYYY-MM-DD]` | `[ ]` | |
+| 1 | Engaged Couple | Siapin budget rumah/nikah | Template A | `@...` (WA / IG) | `[YYYY-MM-DD]` | `[ ]` | |
 | 2 | Engaged Couple | Patungan DP / vendor | Template A | `@...` (WA / IG) | `[YYYY-MM-DD]` | `[ ]` | |
-| 3 | Newlywed (<1 yr) | Baru gabung rekening rumah tangga | Template A | `@...` (WA / IG) | `[YYYY-MM-DD]` | `[ ]` | |
-| 4 | Newlywed (<1 yr) | Tinggal terpisah / LDM sementara | Template A | `@...` (WA / IG) | `[YYYY-MM-DD]` | `[ ]` | |
-| 5 | Dual-Income Couple | Mau transparan tagihan tapi jaga privasi jajan | Template B | `@...` (WA / IG) | `[YYYY-MM-DD]` | `[ ]` | |
-| 6 | Dual-Income Couple | Pakai iOS + Android berbeda OS | Template B | `@...` (WA) | `[YYYY-MM-DD]` | `[ ]` | |
-| 7 | Dual-Income Couple | Sudah pakai Money Lover / Spendee | Template B | `@...` (Threads / X) | `[YYYY-MM-DD]` | `[ ]` | |
-| 8 | Solo Spreadsheet User | Rajin rekap di Google Sheets tiap minggu | Template C | `@...` (X / Threads) | `[YYYY-MM-DD]` | `[ ]` | |
-| 9 | Solo WA Self-Chatter | Catat pengeluaran ke chat WA diri sendiri | Template C | `@...` (WA) | `[YYYY-MM-DD]` | `[ ]` | |
-| 10 | Solo Freelancer | Penghasilan naik-turun, butuh `Wallet` carry-over | Template C | `@...` (Threads / X) | `[YYYY-MM-DD]` | `[ ]` | |
-| 11 | Solo First-Jobber | Butuh `Monthly Cap` biar nggak boncos akhir bulan | Template C | `@...` (IG / TikTok) | `[YYYY-MM-DD]` | `[ ]` | |
-| 12 | Solo Goal Saver | Nabung dana darurat / liburan pakai `Savings Goal` | Template C | `@...` (IG / Threads) | `[YYYY-MM-DD]` | `[ ]` | |
-| 13 | Couple Community Lead | Admin/member komunitas nikah / finansial | Template A/B | `@...` (Telegram / IG) | `[YYYY-MM-DD]` | `[ ]` | |
-| 14 | Tech / Indie Builder Peer | Sensitif sama UX speed & PWA offline | Template C | `@...` (X / Threads) | `[YYYY-MM-DD]` | `[ ]` | |
-| 15 | Early Pro / Lifetime Tester | Bersedia tes alur checkout Mayar QRIS live | Template B/C | `@...` (WA) | `[YYYY-MM-DD]` | `[ ]` | |
+| 3 | Newlywed (<1 yr) | Baru gabung cashflow rumah tangga | Template A | `@...` (WA / IG) | `[YYYY-MM-DD]` | `[ ]` | |
+| 4 | Newlywed (<1 yr) | LDM sementara | Template A | `@...` (WA / IG) | `[YYYY-MM-DD]` | `[ ]` | |
+| 5 | Dual-Income Couple | Transparan tagihan + jaga jajan pribadi | Template B | `@...` (WA / IG) | `[YYYY-MM-DD]` | `[ ]` | |
+| 6 | Dual-Income Couple | Beda OS (iOS + Android) | Template B | `@...` (WA) | `[YYYY-MM-DD]` | `[ ]` | |
+| 7 | Dual-Income Couple | Pindahan Money Lover / Spendee | Template B | `@...` (Threads / X) | `[YYYY-MM-DD]` | `[ ]` | |
+| 8 | Solo Spreadsheet User | Rekap Google Sheets mingguan | Template C | `@...` (X / Threads) | `[YYYY-MM-DD]` | `[ ]` | |
+| 9 | Solo WA Self-Chatter | Catat pengeluaran ke chat sendiri | Template C | `@...` (WA) | `[YYYY-MM-DD]` | `[ ]` | |
+| 10 | Solo Freelancer | Income fluktuatif, butuh Freedom Runway | Template C | `@...` (Threads / X) | `[YYYY-MM-DD]` | `[ ]` | |
+| 11 | Solo First-Jobber | Butuh Ritual Gajian & Aman Jajan | Template C | `@...` (IG / TikTok) | `[YYYY-MM-DD]` | `[ ]` | |
+| 12 | Solo Goal Saver | Nabung Lebaran / STNK / Darurat | Template C | `@...` (IG / Threads) | `[YYYY-MM-DD]` | `[ ]` | |
+| 13 | Couple Community Lead | Admin komunitas finansial / nikah | Template A/B | `@...` (Telegram / IG) | `[YYYY-MM-DD]` | `[ ]` | |
+| 14 | Tech / Indie Builder | Sensitif UX speed & Nusantara Calm UI | Template C | `@...` (X / Threads) | `[YYYY-MM-DD]` | `[ ]` | |
+| 15 | Early Pro / Lifetime Tester | Tes alur checkout Mayar QRIS live | Template B/C | `@...` (WA) | `[YYYY-MM-DD]` | `[ ]` | |
 
 ---
 
-## 5. QA Dogfooding, Fresh Smoke Test & 24h Post-Launch Checklists
+## 6. QA Dogfooding, Fresh Smoke Test & 24h Post-Launch Checklists
 
-### 5.1 Real-Device 2-Phone Dogfooding Checklist (`d5-2`)
+### 6.1 Real-Device 2-Phone Dogfooding Checklist (`d5-2`)
+- [ ] **PWA Install & Nusantara Calm Ergonomics:** Install di Android Chrome + iOS Safari; cek splash `#F7F7F5`, ikon `192/512/180`, dan tap satu jempol (`>=44px`).
+- [ ] **WIB Midnight Boundary (`00:05 WIB`):** Catat transaksi lewat tengah malam WIB; pastikan `date` dan `monthKey` mengikuti kalender WIB.
+- [ ] **Offline Mode Queue & Sync:** Airplane Mode → catat 2 transaksi → online kembali → pastikan tersinkron ke perangkat pasangan.
+- [ ] **Psychology of Money Flows:** Verifikasi kartu **Freedom Runway**, badge **Aman Jajan Hari Ini**, eksekusi **Ritual Gajian**, **6 Template Sinking Fund**, tag refleksi privat (`Puas/Biasa/Impulsif`), dan **5-Minute Money Date**.
+- [ ] **Icon Studio & Smart Ordering:** Buat kategori/pocket pakai ikon vektor, Monogram (`KO`), dan emoji bebas; pastikan kategori yang sering dipakai otomatis naik ke depan di `QuickLog`.
+- [ ] **Cross-Privacy Transfer & `Rp / Hidden`:** Transfer `Pribadi → Bersama` tampil `"Transfer dari {Nama}"`; toggle `Hidden` menutup seluruh nominal.
 
-Run on **1 Android (Chrome)** + **1 iOS (Safari)** connected as a real Couple pair with real daily transactions:
+### 6.2 Fresh Solo + Fresh Couple Production Smoke Test (`d7-2`)
+*(Requires Vercel API + Mayar checkout env vars configured per `docs/DEPLOYMENT_GUIDE.md`)*
+- [ ] **Landing Page:** Signed-out visitor melihat `LandingPage`, live Founding seat counter (`GET /api/launch-config`), dan pricing Nusantara Calm.
+- [ ] **Fresh Solo (`Account A`):** Signup → Onboarding modal → `Dompet Utama` otomatis terbuat → Free limits (3 pockets max 1 shared, 3 custom categories, 3-month chart gate) berjalan akurat.
+- [ ] **Fresh Couple (`Account A` + `Account B`):** Generate 6-char invite (`POST /api/couple/invite`) → Accept (`POST /api/couple/accept`) → `Pribadi` 100% tersembunyi di mode `Gabungan` → downgrade guard aktif bila pasangan sudah mencatat.
+- [ ] **Mayar Pro Activation & Soft-Downgrade:** Paid checkout → `/api/billing/mayar-webhook` `200 OK` → `inheritedPro: true` di `Account B` → `H-3/H-1` banner & non-destructive read-only soft-downgrade terverifikasi.
 
-- [ ] **PWA Install & Touch Ergonomics:** Install on both Home Screens; verify splash/icon (`192x192`, `512x512`, `apple-touch-icon`), safe-area bottom nav padding, and all interactive buttons (`>=44px` tap feel) with one thumb.
-- [ ] **WIB Midnight Boundary (`00:00–06:59 WIB`):** Log a transaction after `00:05 WIB` and confirm `date` (`YYYY-MM-DD`) and `monthKey` (`YYYY-MM`) match today's WIB calendar date—never yesterday's UTC date.
-- [ ] **Offline Mode Queue & Sync:** Turn on Airplane Mode on Phone A -> log 2 expenses -> turn off Airplane Mode -> verify entries persist locally (`persistentLocalCache`) and appear on Phone B (for `Bersama` / `Pasangan Lihat` pockets) within seconds.
-- [ ] **Cross-Privacy Transfer Masking:** Transfer from Phone A's `Dompet Utama` (`🔒 Pribadi`) -> `🤝 Bersama` pocket. Verify Phone B sees **`"Transfer dari {Nama Phone A}"`** and does **not** see `"Dompet Utama"`, and neither user's `Pengeluaran Bulan Ini` increases.
-- [ ] **Privacy Amount Mask (`Rp / Hidden`):** Tap `Rp` toggle in `TopBar` -> confirm every card, balance, pocket progress, and `Ringkasan` shows `Rp ••••••` / `••••`; reload PWA and confirm preference persists.
-- [ ] **Refund / Cashback Math:** Log an expense `Rp 100.000`, then log a `Pemasukan` with **`Refund / Cashback`** toggled ON for `Rp 40.000` -> confirm `Pengeluaran Bulan Ini` drops to `Rp 60.000` (and floors at `Rp 0` if refund exceeds spend).
-- [ ] **`Ringkasan` Drilldown & `.xlsx` Export:** Toggle 12-month yearly view, tap a category bar to inspect drilldown transactions, verify Month-over-Month (`MoM %`) badge, and download `.xlsx` export on both devices.
-
-### 5.2 Fresh Solo + Fresh Couple Production Smoke Test (`d7-2`)
-
-Execute against live production (`https://expense-saas-kita.web.app` + live Vercel API) using **fresh test emails** (do not test only with seeded/legacy accounts):
-
-1. **Pre-Auth Landing Page & Launch Config:**
-   - [ ] Visit production URL signed out -> `LandingPage` renders before `AuthScreen`, displays live Founding seat counter (`GET /api/launch-config`), and shows locked Free/Pro tiers + Mayar QRIS/VA copy.
-2. **Fresh Solo Flow (`Account A`):**
-   - [ ] Sign up with new email/password -> Onboarding modal appears -> default `Dompet Utama` (`private`, `wallet`) exists automatically.
-   - [ ] Log 1 expense via `Catat Cepat` (`<5s` chips / `000`) -> appears in `Beranda` under `Hari Ini`.
-   - [ ] Create 2 more pockets (total 3 active: e.g., 1 `Wallet` + 1 `Monthly Cap` + 1 `🤝 Bersama`) -> verify **4th pocket is blocked** with Free limit prompt (`MAX_FREE_POCKETS = 3`), **2nd `Bersama` pocket is blocked** (`MAX_FREE_SHARED_POCKETS = 1`), and **`👀 Pasangan Lihat` (`readonly`) is blocked** as Pro-only.
-   - [ ] Create 3 custom categories -> verify **4th custom category is blocked** (`MAX_FREE_CUSTOM_CATS = 3`).
-   - [ ] Check `Ringkasan` -> verify months older than the real-calendar 3-month boundary and `.xlsx` export are gated.
-3. **Fresh Couple Pairing & `1 Pro = 2 Akun` (`Account A` + `Account B`):**
-   - [ ] `Account A` in `Profil` -> `Mode Pasangan` -> generates 6-char invite code (`POST /api/couple/invite`).
-   - [ ] `Account B` accepts code (`POST /api/couple/accept`) -> `TopBar` immediately reveals `Kamu / [Partner] / Gabungan` on both devices.
-   - [ ] Create a `🔒 Pribadi` pocket on `Account A` and log an expense -> switch `Account B` to `Gabungan` -> verify `Account A`'s private pocket & entry are **100% invisible** to `Account B`.
-   - [ ] Test visibility downgrade guard: `Account B` logs an entry into the `🤝 Bersama` pocket -> `Account A` tries to change that pocket to `🔒 Pribadi` -> verify UI blocks the downgrade.
-4. **Mayar Pro Activation & Inherited Pro:**
-   - [ ] Complete a real or verified test Mayar checkout (`?email=&name=&ref=<uidA>`) -> `/api/billing/mayar-webhook` returns `200`, updates `users/{uidA}.billing` (`proExpiresAt` or `lifetimeSeatNumber`), increments `system/launchConfig.lifetimeSeatsClaimed` (if Lifetime), and sets `inheritedPro: true` on `Account B` (`Pro · Ditanggung Pasangan`).
-   - [ ] Verify `Account B` can now create >3 pockets, `👀 Pasangan Lihat` pockets, and export `.xlsx`.
-   - [ ] *(Optional/Staging test account)* Verify `H-3` / `H-1` `RenewalBanner` visibility, **Unpair** (`POST /api/couple/unpair` archives `couples/{id}`, removes partner UIDs, clears `inheritedPro`), and **non-destructive soft-downgrade** (expired test user keeps all >3 pockets readable in read-only mode with zero deletion).
-
-### 5.3 First 24-Hour Post-Launch Monitoring Runbook (`d7-4`)
-
-Check at **T+1h**, **T+6h**, **T+12h**, and **T+24h** after publishing Soft Launch posts (`d7-3`):
-
-- [ ] **Firebase Auth (`Authentication -> Users`):** Count new registrations, check for sudden drop-offs or `auth/operation-not-allowed` / email reset complaints.
-- [ ] **Cloud Firestore Quota (`Firestore -> Usage` vs Spark Free Limits):**
-  - Daily free caps: **50,000 reads/day**, **20,000 writes/day**, **20,000 deletes/day**.
-  - Alert threshold: If reads exceed **30,000/day** or writes exceed **10,000/day** early in launch, inspect listener queries / `onSnapshot` loops before hitting Spark cutoff.
-- [ ] **Vercel Function Logs (`Vercel Dashboard -> Logs`):**
-  - Check `/api/launch-config`, `/api/couple/invite`, `/api/couple/accept`, `/api/couple/unpair`, and `/api/billing/mayar-webhook` for `5xx` errors, CORS failures (`403`/`Origin`), or invalid Firebase token errors.
-  - Verify Mayar webhook logs show `200 OK` on paid orders and proper idempotency (`lastOrderId`) on retries.
-- [ ] **Founding Seat Integrity (`Firestore -> system/launchConfig`):**
-  - Confirm `lifetimeSeatsClaimed` matches actual paid `pro_lifetime` orders in Mayar Dashboard (`<= 200`), and verify Batch 1 -> Batch 2 transition at seat `100 -> 101` (`Rp 299.000` -> `Rp 399.000`).
-- [ ] **P0 Bug Triage Rule:**
-  - **P0 (Fix immediately):** Signup/login blocked, wrong pocket math/WIB date shift, cross-privacy leak, Mayar paid order not activating Pro.
-  - **P1 (Fix within 24h):** Mobile layout clipping, copy typo, non-blocking toast wording.
-  - **P2 (Backlog):** Nice-to-have feature requests from beta DMs.
+### 6.3 First 24-Hour Post-Launch Monitoring Runbook (`d7-4`)
+Check at **T+1h**, **T+6h**, **T+12h**, and **T+24h**:
+- [ ] **Firebase Auth:** Monitor signup rate & reset-password issues.
+- [ ] **Firestore Quota (Spark Free):** Daily caps 50k reads / 20k writes / 20k deletes (alert if >30k reads or >10k writes).
+- [ ] **Vercel Function Logs:** Verify `0` `5xx` errors on `/api/launch-config`, `/api/couple/*`, `/api/billing/mayar-webhook`.
+- [ ] **Founding Seat Integrity (`system/launchConfig`):** Confirm `lifetimeSeatsClaimed <= 200` matches Mayar paid orders.
