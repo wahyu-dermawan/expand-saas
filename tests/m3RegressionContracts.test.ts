@@ -9,16 +9,8 @@ describe('M3 Regression Contracts: apiClient HTML handling & ensureUserBootstrap
 
   it('REG-M3-01: apiClient rejects 200 text/html SPA rewrite responses for Couple APIs while fetchLaunchConfig falls back cleanly', async () => {
     vi.resetModules()
-    vi.doMock('../src/lib/firebase', () => ({
-      isFirebaseConfigured: true,
-      app: {},
-      auth: {
-        currentUser: {
-          uid: 'uid-qa-1',
-          getIdToken: vi.fn(async () => 'mock-id-token'),
-        },
-      },
-      db: {},
+    vi.doMock('../src/services/supabaseAuthService', () => ({
+      getAccessToken: vi.fn(async () => 'mock-supabase-jwt'),
     }))
 
     const htmlBody = '<!doctype html><html lang="id"><head><title>Expense Kita</title></head><body></body></html>'
@@ -49,16 +41,8 @@ describe('M3 Regression Contracts: apiClient HTML handling & ensureUserBootstrap
 
   it('REG-M3-02: apiClient rejects malformed/empty JSON with 200 OK and returns parsed payload on valid JSON', async () => {
     vi.resetModules()
-    vi.doMock('../src/lib/firebase', () => ({
-      isFirebaseConfigured: true,
-      app: {},
-      auth: {
-        currentUser: {
-          uid: 'uid-qa-2',
-          getIdToken: vi.fn(async () => 'mock-id-token'),
-        },
-      },
-      db: {},
+    vi.doMock('../src/services/supabaseAuthService', () => ({
+      getAccessToken: vi.fn(async () => 'mock-supabase-jwt'),
     }))
 
     const fetchMock = vi

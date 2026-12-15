@@ -9,7 +9,7 @@ import {
   validatePaydayAllocations,
 } from '../lib/financialCraft'
 import { COPY } from '../lib/i18n'
-import type { ExecutePaydaySplitPayload } from '../services/firestoreService'
+import type { ExecutePaydaySplitPayload } from '../services/supabaseDataService'
 import type {
   Locale,
   PaydaySplitAllocation,

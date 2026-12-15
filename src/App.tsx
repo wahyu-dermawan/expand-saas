@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { onAuthStateChanged, type User } from 'firebase/auth'
+import type { User as SupabaseUser } from '@supabase/supabase-js'
+import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Wallet } from 'lucide-react'
 import toast, { Toaster } from 'react-hot-toast'
 import AuthScreen from './components/AuthScreen'
@@ -13,7 +14,7 @@ import TopBar from './components/TopBar'
 import { canCreatePocket, computeSoftDowngrade, isProActive, TIER_LIMITS } from './services/billingService'
 import { DEMO_POCKETS, DEMO_TRANSACTIONS, DEMO_USER } from './data/demoData'
 import { getMonthKey, getPaydayCycleKey } from './lib/date'
-import { auth, isFirebaseConfigured } from './lib/firebase'
+import { isSupabaseConfigured, supabase } from './lib/supabase'
 import { computePaydaySplits, validatePaydayAllocations } from './lib/financialCraft'
 import { COPY } from './lib/i18n'
 import { filterPocketsByScope } from './lib/pocketMath'
@@ -21,60 +22,75 @@ import BerandaPage from './pages/BerandaPage'
 import PocketPage from './pages/PocketPage'
 import ProfilPage from './pages/ProfilPage'
 import RingkasanPage from './pages/RingkasanPage'
-import { ensureUserBootstrap, logout } from './services/authService'
+import { logout, onSupabaseAuthChange } from './services/supabaseAuthService'
 import {
-  addTransactionInDb,
-  archivePocketInDb,
-  createCategoryInDb,
-  createPocketInDb,
-  deleteCategoryInDb,
-  deleteTransactionInDb,
-  executePaydaySplitInDb,
-  normalizeUserDoc,
-  subscribeCategories,
-  subscribePaydayConfig,
-  subscribePockets,
-  subscribeTransactions,
-  subscribeUserDoc,
-  subscribeUserReflections,
-  updatePocketInDb,
-  updateTransactionInDb,
-  updateUserHideAmountsInDb,
-  updateUserLocaleInDb,
+  addTransactionInSupabase,
+  archivePocketInSupabase,
+  buildFallbackUserDoc,
+  createCategoryInSupabase,
+  createPocketInSupabase,
+  deleteCategoryInSupabase,
+  deleteTransactionInSupabase,
+  executePaydaySplitInSupabase,
+  fetchCategories,
+  fetchPaydayConfig,
+  fetchPockets,
+  fetchReflections,
+  fetchTransactionsScoped,
+  fetchUserDoc,
+  updatePocketInSupabase,
+  updateTransactionInSupabase,
+  updateUserHideAmountsInSupabase,
+  updateUserLocaleInSupabase,
   type ExecutePaydaySplitPayload,
   type PocketEditableFields,
-} from './services/firestoreService'
+} from './services/supabaseDataService'
 import type {
   Category,
   CoupleScope,
   Locale,
-  PaydayConfig,
   Pocket,
-  ReflectionTag,
   Transaction,
   UserDoc,
 } from './types/models'
 
-export default function App() {
-  const now = new Date()
+const defaultQueryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 60_000,
+      refetchOnWindowFocus: false,
+      retry: 1,
+    },
+  },
+})
 
-  // Firebase Auth state (undefined = resolving; null = signed out; User = signed in)
-  const [fbUser, setFbUser] = useState<User | null | undefined>(
-    isFirebaseConfigured ? undefined : null,
+export default function App() {
+  return (
+    <QueryClientProvider client={defaultQueryClient}>
+      <AppContent />
+    </QueryClientProvider>
+  )
+}
+
+function AppContent() {
+  const now = new Date()
+  const queryClient = useQueryClient()
+
+  // Supabase Auth state (undefined = resolving; null = signed out; SupabaseUser = signed in)
+  const [authUser, setAuthUser] = useState<SupabaseUser | null | undefined>(
+    isSupabaseConfigured ? undefined : null,
   )
   const [authLocale, setAuthLocale] = useState<Locale>('id')
   const [authView, setAuthView] = useState<'landing' | 'login' | 'register'>('landing')
   const [onboardingOpen, setOnboardingOpen] = useState(false)
 
-  // Live or demo workspace state
-  const [user, setUser] = useState<UserDoc>(DEMO_USER)
-  const [paydayConfig, setPaydayConfig] = useState<PaydayConfig | null>(null)
-  const [reflectionMap, setReflectionMap] = useState<Record<string, ReflectionTag>>({})
-  const [pockets, setPockets] = useState<Pocket[]>(isFirebaseConfigured ? [] : DEMO_POCKETS)
-  const [transactions, setTransactions] = useState<Transaction[]>(
-    isFirebaseConfigured ? [] : DEMO_TRANSACTIONS,
+  // Demo workspace state (used only when VITE_SUPABASE_URL is not configured)
+  const [demoUser, setDemoUser] = useState<UserDoc>(DEMO_USER)
+  const [demoPockets, setDemoPockets] = useState<Pocket[]>(isSupabaseConfigured ? [] : DEMO_POCKETS)
+  const [demoTransactions, setDemoTransactions] = useState<Transaction[]>(
+    isSupabaseConfigured ? [] : DEMO_TRANSACTIONS,
   )
-  const [customCategories, setCustomCategories] = useState<Category[]>([])
+  const [demoCustomCategories, setDemoCustomCategories] = useState<Category[]>([])
 
   const [tab, setTab] = useState<NavTab>('beranda')
   const [scope, setScope] = useState<CoupleScope>('self')
@@ -85,109 +101,102 @@ export default function App() {
   const [showUpgrade, setShowUpgrade] = useState(false)
   const [showRitualGajian, setShowRitualGajian] = useState(false)
 
-  // Listen to Firebase Auth when configured
+  // Listen to Supabase Auth when configured
   useEffect(() => {
-    if (!isFirebaseConfigured || !auth) return
+    if (!isSupabaseConfigured || !supabase) return
     let cancelled = false
-    let authSeq = 0
-    const unsub = onAuthStateChanged(auth, async (nextUser) => {
-      const seq = ++authSeq
-      if (nextUser) {
-        try {
-          await ensureUserBootstrap(nextUser)
-        } catch (err) {
-          console.error('Bootstrap error:', err)
-          toast.error('Gagal menyiapkan akun')
-        }
-        if (cancelled || seq !== authSeq) return
-        setUser((prev) =>
-          prev.uid === nextUser.uid
-            ? prev
-            : normalizeUserDoc(nextUser.uid, {}, nextUser.email || ''),
-        )
-      } else {
-        setPaydayConfig(null)
-        setReflectionMap({})
-        setPockets([])
-        setTransactions([])
-        setCustomCategories([])
+
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (!cancelled) setAuthUser(data.session?.user ?? null)
+      })
+      .catch(() => {
+        if (!cancelled) setAuthUser(null)
+      })
+
+    const unsub = onSupabaseAuthChange((session) => {
+      if (cancelled) return
+      const nextUser = session?.user ?? null
+      setAuthUser(nextUser)
+      if (!nextUser) {
+        queryClient.clear()
       }
-      if (cancelled || seq !== authSeq) return
-      setFbUser(nextUser ?? null)
     })
     return () => {
       cancelled = true
       unsub()
     }
-  }, [])
+  }, [queryClient])
 
-  // Subscribe to Firestore user doc, pockets, transactions, payday config, and owner reflections when authenticated
-  useEffect(() => {
-    if (!isFirebaseConfigured || !fbUser) return
+  const liveUid = isSupabaseConfigured && authUser ? authUser.id : null
+  const liveEnabled = Boolean(liveUid)
 
-    const unsubUser = subscribeUserDoc(
-      fbUser.uid,
-      fbUser.email || '',
-      (docData) => setUser(docData),
-      (err) => toast.error(`User sync error: ${err.message}`),
-    )
+  // Date-scoped minimum month key (covers 14 months back from viewed month)
+  const minTxMonthKey = useMemo(() => {
+    const d = new Date(viewYear, viewMonth - 13, 1)
+    return getMonthKey(d.getFullYear(), d.getMonth())
+  }, [viewYear, viewMonth])
 
-    const unsubPockets = subscribePockets(
-      fbUser.uid,
-      (list) => setPockets(list),
-      (err) => toast.error(`Pocket sync error: ${err.message}`),
-    )
+  const userQuery = useQuery({
+    queryKey: ['user', liveUid],
+    enabled: liveEnabled,
+    queryFn: async () => {
+      const row = await fetchUserDoc(liveUid!, authUser?.email || '')
+      return row ?? buildFallbackUserDoc(liveUid!, authUser?.email || '')
+    },
+  })
 
-    const unsubTx = subscribeTransactions(
-      fbUser.uid,
-      (list) => setTransactions(list),
-      (err) => toast.error(`Transactions sync error: ${err.message}`),
-    )
+  const pocketsQuery = useQuery({
+    queryKey: ['pockets', liveUid],
+    enabled: liveEnabled,
+    queryFn: fetchPockets,
+  })
 
-    const unsubCats = subscribeCategories(
-      fbUser.uid,
-      (list) => setCustomCategories(list),
-      (err) => toast.error(`Categories sync error: ${err.message}`),
-    )
+  const txQuery = useQuery({
+    queryKey: ['transactions', liveUid, minTxMonthKey],
+    enabled: liveEnabled,
+    queryFn: () => fetchTransactionsScoped(minTxMonthKey),
+  })
 
-    const unsubPayday = subscribePaydayConfig(
-      fbUser.uid,
-      (cfg) => setPaydayConfig(cfg),
-      (err) => toast.error(`Payday sync error: ${err.message}`),
-    )
+  const catsQuery = useQuery({
+    queryKey: ['categories', liveUid],
+    enabled: liveEnabled,
+    queryFn: fetchCategories,
+  })
 
-    const unsubReflections = subscribeUserReflections(
-      fbUser.uid,
-      (map) => setReflectionMap(map),
-      (err) => toast.error(`Reflection sync error: ${err.message}`),
-    )
+  const paydayQuery = useQuery({
+    queryKey: ['paydayConfig', liveUid],
+    enabled: liveEnabled,
+    queryFn: () => fetchPaydayConfig(liveUid!),
+  })
 
-    return () => {
-      unsubUser()
-      unsubPockets()
-      unsubTx()
-      unsubCats()
-      unsubPayday()
-      unsubReflections()
+  const reflectionsQuery = useQuery({
+    queryKey: ['reflections', liveUid],
+    enabled: liveEnabled,
+    queryFn: () => fetchReflections(liveUid!),
+  })
+
+  const pockets = liveEnabled ? (pocketsQuery.data ?? []) : demoPockets
+  const transactions = liveEnabled ? (txQuery.data ?? []) : demoTransactions
+  const customCategories = liveEnabled ? (catsQuery.data ?? []) : demoCustomCategories
+  const paydayConfig = liveEnabled ? (paydayQuery.data ?? null) : null
+  const reflectionMap = liveEnabled ? (reflectionsQuery.data ?? {}) : {}
+
+  const effectiveUser = useMemo<UserDoc>(() => {
+    if (!liveEnabled || !authUser) return demoUser
+    const base = userQuery.data ?? buildFallbackUserDoc(authUser.id, authUser.email || '')
+    return {
+      ...base,
+      settings: {
+        ...base.settings,
+        paydayConfig,
+      },
     }
-  }, [fbUser])
-
-  const effectiveUser = useMemo<UserDoc>(
-    () =>
-      isFirebaseConfigured && fbUser
-        ? {
-            ...user,
-            settings: {
-              ...user.settings,
-              paydayConfig,
-            },
-          }
-        : user,
-    [user, paydayConfig, fbUser],
-  )
+  }, [liveEnabled, authUser, demoUser, userQuery.data, paydayConfig])
 
   const hydratedTransactions = useMemo<Transaction[]>(() => {
-    if (!isFirebaseConfigured || !fbUser) return transactions
+    if (!liveEnabled) return transactions
     return transactions.map((tx) => {
       if (tx.createdByUid !== effectiveUser.uid) {
         if (tx.reflectionTag === undefined) return tx
@@ -197,7 +206,17 @@ export default function App() {
       const tag = reflectionMap[tx.id] ?? null
       return tag ? { ...tx, reflectionTag: tag } : { ...tx, reflectionTag: null }
     })
-  }, [transactions, reflectionMap, effectiveUser.uid, fbUser])
+  }, [transactions, reflectionMap, effectiveUser.uid, liveEnabled])
+
+  async function invalidateFinancialData() {
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['transactions'] }),
+      queryClient.invalidateQueries({ queryKey: ['pockets'] }),
+      queryClient.invalidateQueries({ queryKey: ['reflections'] }),
+      queryClient.invalidateQueries({ queryKey: ['user'] }),
+      queryClient.invalidateQueries({ queryKey: ['paydayConfig'] }),
+    ])
+  }
 
   const locale: Locale = effectiveUser.profile.locale
   const hideAmounts = effectiveUser.settings.hideAmounts
@@ -237,7 +256,7 @@ export default function App() {
   const onboardingStorageKey = `expense-kita:onboarding-dismissed:${effectiveUser.uid}`
 
   useEffect(() => {
-    if (!isFirebaseConfigured || !fbUser) return
+    if (!liveEnabled) return
     try {
       const dismissed = window.localStorage.getItem(onboardingStorageKey)
       if (!dismissed) {
@@ -246,7 +265,7 @@ export default function App() {
     } catch {
       // Ignore storage errors (private browsing / SSR)
     }
-  }, [fbUser, onboardingStorageKey])
+  }, [liveEnabled, onboardingStorageKey])
 
   function handleDismissOnboarding() {
     setOnboardingOpen(false)
@@ -288,15 +307,10 @@ export default function App() {
     }
 
     if (editingTx) {
-      if (isFirebaseConfigured && fbUser) {
+      if (liveEnabled) {
         try {
-          await updateTransactionInDb(
-            effectiveUser,
-            pockets,
-            editingTx,
-            normalizedPayload,
-            hydratedTransactions,
-          )
+          await updateTransactionInSupabase(effectiveUser, pockets, editingTx, normalizedPayload)
+          await invalidateFinancialData()
           toast.success(locale === 'en' ? 'Updated' : 'Diperbarui ✨')
         } catch (err: unknown) {
           toast.error((err as Error)?.message || 'Gagal memperbarui')
@@ -305,7 +319,7 @@ export default function App() {
       }
 
       const monthKeyNext = payload.date.slice(0, 7)
-      setTransactions((prev) =>
+      setDemoTransactions((prev) =>
         prev.map((item) => {
           if (editingTx.transferGroupId && item.transferGroupId === editingTx.transferGroupId) {
             return {
@@ -344,9 +358,10 @@ export default function App() {
       return
     }
 
-    if (isFirebaseConfigured && fbUser) {
+    if (liveEnabled) {
       try {
-        await addTransactionInDb(effectiveUser, pockets, normalizedPayload)
+        await addTransactionInSupabase(effectiveUser, pockets, normalizedPayload)
+        await invalidateFinancialData()
         toast.success(locale === 'en' ? 'Saved' : 'Tersimpan ✨')
       } catch (err: unknown) {
         toast.error((err as Error)?.message || 'Gagal menyimpan')
@@ -411,7 +426,7 @@ export default function App() {
         createdAt,
       }
 
-      setTransactions((prev) => [inLeg, outLeg, ...prev])
+      setDemoTransactions((prev) => [inLeg, outLeg, ...prev])
     } else {
       const newTx: Transaction = {
         id: `tx-${createdAt}`,
@@ -429,10 +444,10 @@ export default function App() {
         createdAt,
         reflectionTag: payload.type === 'expense' ? (payload.reflectionTag ?? null) : null,
       }
-      setTransactions((prev) => [newTx, ...prev])
+      setDemoTransactions((prev) => [newTx, ...prev])
     }
 
-    setUser((prev) => ({
+    setDemoUser((prev) => ({
       ...prev,
       settings: { ...prev.settings, lastUsedPocketId: sourcePocket.id },
     }))
@@ -441,9 +456,10 @@ export default function App() {
 
   async function handleExecutePaydaySplit(payload: ExecutePaydaySplitPayload) {
     const t = COPY[locale]
-    if (isFirebaseConfigured && fbUser) {
+    if (liveEnabled) {
       try {
-        await executePaydaySplitInDb(effectiveUser, pockets, payload)
+        await executePaydaySplitInSupabase(effectiveUser, pockets, payload)
+        await invalidateFinancialData()
         toast.success(t.ritualSuccessToast)
       } catch (err: unknown) {
         toast.error((err as Error)?.message || 'Gagal menjalankan Ritual Gajian')
@@ -566,8 +582,8 @@ export default function App() {
       createdTxs.push(outLeg, inLeg)
     })
 
-    setTransactions((prev) => [...createdTxs, ...prev])
-    setUser((prev) => ({
+    setDemoTransactions((prev) => [...createdTxs, ...prev])
+    setDemoUser((prev) => ({
       ...prev,
       settings: {
         ...prev.settings,
@@ -618,9 +634,10 @@ export default function App() {
   }
 
   async function handleDeleteTx(tx: Transaction) {
-    if (isFirebaseConfigured && fbUser) {
+    if (liveEnabled) {
       try {
-        await deleteTransactionInDb(tx, hydratedTransactions, effectiveUser.uid)
+        await deleteTransactionInSupabase(tx)
+        await invalidateFinancialData()
         toast.success(locale === 'en' ? 'Deleted' : 'Dihapus')
       } catch (err: unknown) {
         toast.error((err as Error)?.message || 'Gagal hapus')
@@ -628,7 +645,7 @@ export default function App() {
       return
     }
 
-    setTransactions((prev) =>
+    setDemoTransactions((prev) =>
       tx.transferGroupId
         ? prev.filter((item) => item.transferGroupId !== tx.transferGroupId)
         : prev.filter((item) => item.id !== tx.id),
@@ -639,9 +656,10 @@ export default function App() {
   async function handleCreatePocket(
     draft: Omit<Pocket, 'id' | 'createdAt' | 'ownerUid' | 'coupleId' | 'readableUids' | 'writableUids'>,
   ) {
-    if (isFirebaseConfigured && fbUser) {
+    if (liveEnabled) {
       try {
-        await createPocketInDb(effectiveUser, draft)
+        await createPocketInSupabase(effectiveUser, draft)
+        await queryClient.invalidateQueries({ queryKey: ['pockets'] })
         toast.success(locale === 'en' ? 'Pocket created' : 'Pocket dibuat')
       } catch (err: unknown) {
         toast.error((err as Error)?.message || 'Gagal buat pocket')
@@ -668,14 +686,15 @@ export default function App() {
       writableUids,
       createdAt: Date.now(),
     }
-    setPockets((prev) => [...prev, newPocket])
+    setDemoPockets((prev) => [...prev, newPocket])
     toast.success(locale === 'en' ? 'Pocket created' : 'Pocket dibuat')
   }
 
   async function handleUpdatePocket(pocket: Pocket, updates: PocketEditableFields) {
-    if (isFirebaseConfigured && fbUser) {
+    if (liveEnabled) {
       try {
-        await updatePocketInDb(effectiveUser, pocket, updates)
+        await updatePocketInSupabase(effectiveUser, pocket, updates)
+        await queryClient.invalidateQueries({ queryKey: ['pockets'] })
         toast.success(locale === 'en' ? 'Pocket updated' : 'Pocket diperbarui ✨')
       } catch (err: unknown) {
         toast.error((err as Error)?.message || 'Gagal memperbarui pocket')
@@ -684,7 +703,7 @@ export default function App() {
     }
 
     const partnerUid = effectiveUser.couple.partnerUid
-    setPockets((prev) =>
+    setDemoPockets((prev) =>
       prev.map((p) => {
         if (p.id !== pocket.id) return p
         const nextVis =
@@ -709,9 +728,10 @@ export default function App() {
   }
 
   async function handleCreateCategory(draft: { label: string; emoji: string; color: string }) {
-    if (isFirebaseConfigured && fbUser) {
+    if (liveEnabled) {
       try {
-        await createCategoryInDb(effectiveUser, draft)
+        await createCategoryInSupabase(effectiveUser, draft)
+        await queryClient.invalidateQueries({ queryKey: ['categories'] })
         toast.success(locale === 'en' ? 'Category added' : 'Kategori ditambahkan')
       } catch (err: unknown) {
         toast.error((err as Error)?.message || 'Gagal menambah kategori')
@@ -720,7 +740,7 @@ export default function App() {
     }
 
     const trimmed = draft.label.trim()
-    setCustomCategories((prev) => [
+    setDemoCustomCategories((prev) => [
       ...prev,
       {
         id: `cat-${Date.now()}`,
@@ -737,9 +757,10 @@ export default function App() {
   }
 
   async function handleDeleteCategory(catId: string) {
-    if (isFirebaseConfigured && fbUser) {
+    if (liveEnabled) {
       try {
-        await deleteCategoryInDb(catId)
+        await deleteCategoryInSupabase(catId)
+        await queryClient.invalidateQueries({ queryKey: ['categories'] })
         toast.success(locale === 'en' ? 'Category deleted' : 'Kategori dihapus')
       } catch (err: unknown) {
         toast.error((err as Error)?.message || 'Gagal menghapus kategori')
@@ -747,14 +768,15 @@ export default function App() {
       return
     }
 
-    setCustomCategories((prev) => prev.filter((c) => c.id !== catId))
+    setDemoCustomCategories((prev) => prev.filter((c) => c.id !== catId))
     toast.success(locale === 'en' ? 'Category deleted' : 'Kategori dihapus')
   }
 
   async function handleArchivePocket(pocketId: string) {
-    if (isFirebaseConfigured && fbUser) {
+    if (liveEnabled) {
       try {
-        await archivePocketInDb(pocketId)
+        await archivePocketInSupabase(pocketId)
+        await queryClient.invalidateQueries({ queryKey: ['pockets'] })
         toast.success(locale === 'en' ? 'Pocket archived' : 'Pocket diarsipkan')
       } catch (err: unknown) {
         toast.error((err as Error)?.message || 'Gagal arsipkan pocket')
@@ -762,35 +784,39 @@ export default function App() {
       return
     }
 
-    setPockets((prev) => prev.map((p) => (p.id === pocketId ? { ...p, archived: true } : p)))
+    setDemoPockets((prev) => prev.map((p) => (p.id === pocketId ? { ...p, archived: true } : p)))
     toast.success(locale === 'en' ? 'Pocket archived' : 'Pocket diarsipkan')
   }
 
   async function handleToggleHide() {
     const next = !hideAmounts
-    setUser((prev) => ({ ...prev, settings: { ...prev.settings, hideAmounts: next } }))
-    if (isFirebaseConfigured && fbUser) {
+    if (liveEnabled) {
       try {
-        await updateUserHideAmountsInDb(effectiveUser.uid, next)
+        await updateUserHideAmountsInSupabase(effectiveUser.uid, next)
+        await queryClient.invalidateQueries({ queryKey: ['user'] })
       } catch (err) {
         console.error(err)
       }
+      return
     }
+    setDemoUser((prev) => ({ ...prev, settings: { ...prev.settings, hideAmounts: next } }))
   }
 
   async function handleChangeLocale(nextLocale: Locale) {
-    setUser((prev) => ({ ...prev, profile: { ...prev.profile, locale: nextLocale } }))
-    if (isFirebaseConfigured && fbUser) {
+    if (liveEnabled) {
       try {
-        await updateUserLocaleInDb(effectiveUser.uid, nextLocale)
+        await updateUserLocaleInSupabase(effectiveUser.uid, nextLocale)
+        await queryClient.invalidateQueries({ queryKey: ['user'] })
       } catch (err) {
         console.error(err)
       }
+      return
     }
+    setDemoUser((prev) => ({ ...prev, profile: { ...prev.profile, locale: nextLocale } }))
   }
 
   function handleToggleDemoCouple() {
-    setUser((prev) => {
+    setDemoUser((prev) => {
       const nextHasCouple = !prev.couple.coupleId
       if (!nextHasCouple) setScope('self')
       return {
@@ -805,7 +831,7 @@ export default function App() {
     })
   }
 
-  if (isFirebaseConfigured && fbUser === undefined) {
+  if (isSupabaseConfigured && authUser === undefined) {
     return (
       <div className="min-h-screen bg-[var(--background)] flex flex-col items-center justify-center gap-3">
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--primary-soft)] text-[var(--primary)] animate-pulse">
@@ -816,7 +842,7 @@ export default function App() {
     )
   }
 
-  if (isFirebaseConfigured && fbUser === null) {
+  if (isSupabaseConfigured && authUser === null) {
     return (
       <>
         <Toaster position="top-center" />
@@ -937,14 +963,14 @@ export default function App() {
           <ProfilPage
             user={effectiveUser}
             customCategories={customCategories}
-            isDemoMode={!isFirebaseConfigured}
+            isDemoMode={!isSupabaseConfigured}
             locale={locale}
             onChangeLocale={handleChangeLocale}
             onToggleDemoCouple={handleToggleDemoCouple}
             onCreateCategory={handleCreateCategory}
             onDeleteCategory={handleDeleteCategory}
             onLogout={
-              isFirebaseConfigured
+              isSupabaseConfigured
                 ? () => {
                     logout().catch((err) => toast.error((err as Error)?.message || 'Logout failed'))
                   }

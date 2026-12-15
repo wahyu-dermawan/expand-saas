@@ -1,4 +1,4 @@
-import { auth } from '../lib/firebase'
+import { getAccessToken } from './supabaseAuthService'
 
 const RAW_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? ''
 export const API_BASE_URL = RAW_BASE.replace(/\/+$/, '')
@@ -44,11 +44,10 @@ export interface CoupleUnpairResponse {
 }
 
 async function getAuthHeaders(): Promise<Record<string, string>> {
-  const currentUser = auth?.currentUser
-  if (!currentUser) {
+  const token = await getAccessToken()
+  if (!token) {
     throw new Error('Silakan masuk akun terlebih dahulu.')
   }
-  const token = await currentUser.getIdToken()
   return {
     'Content-Type': 'application/json',
     Authorization: `Bearer ${token}`,

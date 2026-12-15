@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, Eye, EyeOff, Lock, Mail, Wallet } from 'lucide-react'
 import toast from 'react-hot-toast'
-import { loginWithEmail, registerWithEmail, requestPasswordReset } from '../services/authService'
+import {
+  loginWithEmail,
+  registerWithEmail,
+  requestPasswordReset,
+} from '../services/supabaseAuthService'
 import type { Locale } from '../types/models'
 
 interface AuthScreenProps {
@@ -56,16 +60,30 @@ export default function AuthScreen({
       }
     } catch (err: unknown) {
       const code = (err as { code?: string })?.code || ''
+      const rawMsg = ((err as Error)?.message || '').toLowerCase()
       const map: Record<string, string> = {
-        'auth/invalid-credential': isEn ? 'Wrong email or password' : 'Email atau password salah',
-        'auth/email-already-in-use': isEn ? 'Email already registered' : 'Email sudah terdaftar',
-        'auth/weak-password': isEn ? 'Password min 6 characters' : 'Password minimal 6 karakter',
-        'auth/invalid-email': isEn ? 'Invalid email address' : 'Format email tidak valid',
-        'auth/operation-not-allowed': isEn
-          ? 'Email sign-in is temporarily unavailable.'
-          : 'Login email sedang tidak tersedia.',
+        invalid_credentials: isEn ? 'Wrong email or password' : 'Email atau password salah',
+        user_already_exists: isEn ? 'Email already registered' : 'Email sudah terdaftar',
+        email_exists: isEn ? 'Email already registered' : 'Email sudah terdaftar',
+        weak_password: isEn ? 'Password min 6 characters' : 'Password minimal 6 karakter',
+        validation_failed: isEn ? 'Invalid email address' : 'Format email tidak valid',
+        email_not_confirmed: isEn
+          ? 'Please confirm your email address first.'
+          : 'Silakan verifikasi email kamu terlebih dahulu.',
       }
-      toast.error(map[code] || (err as Error)?.message || 'Authentication failed')
+      let friendly = map[code]
+      if (!friendly) {
+        if (rawMsg.includes('invalid login credentials')) {
+          friendly = isEn ? 'Wrong email or password' : 'Email atau password salah'
+        } else if (rawMsg.includes('already registered')) {
+          friendly = isEn ? 'Email already registered' : 'Email sudah terdaftar'
+        } else if (rawMsg.includes('email not confirmed')) {
+          friendly = isEn
+            ? 'Please confirm your email address first.'
+            : 'Silakan verifikasi email kamu terlebih dahulu.'
+        }
+      }
+      toast.error(friendly || (err as Error)?.message || 'Authentication failed')
     } finally {
       setLoading(false)
     }
