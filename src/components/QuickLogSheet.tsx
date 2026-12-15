@@ -126,6 +126,7 @@ export default function QuickLogSheet({
   const [note, setNote] = useState<string>('')
   const [date, setDate] = useState<string>(getLocalDateStr())
   const [reflectionTag, setReflectionTag] = useState<ReflectionTag | null>(null)
+  const [showReflection, setShowReflection] = useState(false)
   const [showKeypad, setShowKeypad] = useState<boolean>(!isDesktop)
 
   const isEditing = Boolean(editingTx)
@@ -710,53 +711,76 @@ export default function QuickLogSheet({
           />
         </div>
 
-        {/* Optional 1-Tap Reflection Tag (Own Expense Only) */}
+        {/* Optional 1-Tap Reflection Tag (Collapsed by default for <5s logging) */}
         {tab === 'expense' && !isPartnerCreated && (
-          <div className="mb-3 space-y-1.5">
-            <p className="text-[11px] font-bold text-[var(--muted-foreground)]">
-              {t.reflectionLabel}
-            </p>
-            <div className="grid grid-cols-3 gap-1.5">
-              {(
-                [
-                  {
-                    id: 'puas',
-                    label: t.reflectionPuas,
-                    activeClass:
-                      'border-[var(--success)] bg-[var(--success-soft)] text-[var(--success-ink)]',
-                  },
-                  {
-                    id: 'biasa',
-                    label: t.reflectionBiasa,
-                    activeClass:
-                      'border-[var(--border-strong)] bg-[var(--muted)] text-[var(--foreground)]',
-                  },
-                  {
-                    id: 'impulsif',
-                    label: t.reflectionImpulsif,
-                    activeClass:
-                      'border-[var(--warning)] bg-[var(--warning-soft)] text-[var(--warning-ink)]',
-                  },
-                ] as const
-              ).map((opt) => {
-                const active = reflectionTag === opt.id
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setReflectionTag((prev) => (prev === opt.id ? null : opt.id))}
-                    className={`min-h-[44px] rounded-xl border px-2 text-xs font-bold transition ${
-                      active
-                        ? opt.activeClass
-                        : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted-foreground)]'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                )
-              })}
-            </div>
+          <div className="mb-3">
+            {!showReflection && !reflectionTag ? (
+              <button
+                type="button"
+                onClick={() => setShowReflection(true)}
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 text-[11px] font-bold text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition"
+              >
+                <span>+ {locale === 'en' ? 'Add reflection tag (optional)' : 'Tambah refleksi (opsional)'}</span>
+              </button>
+            ) : (
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <p className="text-[11px] font-bold text-[var(--muted-foreground)]">
+                    {t.reflectionLabel}
+                  </p>
+                  {!reflectionTag && (
+                    <button
+                      type="button"
+                      onClick={() => setShowReflection(false)}
+                      className="text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                    >
+                      {locale === 'en' ? 'Hide' : 'Sembunyikan'}
+                    </button>
+                  )}
+                </div>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {(
+                    [
+                      {
+                        id: 'puas',
+                        label: t.reflectionPuas,
+                        activeClass:
+                          'border-[var(--success)] bg-[var(--success-soft)] text-[var(--success-ink)]',
+                      },
+                      {
+                        id: 'biasa',
+                        label: t.reflectionBiasa,
+                        activeClass:
+                          'border-[var(--border-strong)] bg-[var(--muted)] text-[var(--foreground)]',
+                      },
+                      {
+                        id: 'impulsif',
+                        label: t.reflectionImpulsif,
+                        activeClass:
+                          'border-[var(--warning)] bg-[var(--warning-soft)] text-[var(--warning-ink)]',
+                      },
+                    ] as const
+                  ).map((opt) => {
+                    const active = reflectionTag === opt.id
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setReflectionTag((prev) => (prev === opt.id ? null : opt.id))}
+                        className={`min-h-[40px] rounded-xl border px-2 text-xs font-bold transition ${
+                          active
+                            ? opt.activeClass
+                            : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted-foreground)]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         )}
 

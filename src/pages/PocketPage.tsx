@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Calendar, Eye, Lock, Pencil, Plus, Sparkles, Users, X } from 'lucide-react'
+import { Calendar, ChevronDown, Eye, Lock, Pencil, Plus, Sparkles, Users, X } from 'lucide-react'
 import toast from 'react-hot-toast'
 import EntityIcon from '../components/EntityIcon'
 import IconStudioPicker from '../components/IconStudioPicker'
@@ -71,6 +71,7 @@ export default function PocketPage({
 }: PocketPageProps) {
   const t = COPY[locale]
   const [showModal, setShowModal] = useState(false)
+  const [showTemplates, setShowTemplates] = useState(false)
   const [editingPocket, setEditingPocket] = useState<Pocket | null>(null)
   const [name, setName] = useState('')
   const [icon, setIcon] = useState('icon:wallet')
@@ -613,11 +614,35 @@ export default function PocketPage({
       </div>
 
       {scope !== 'partner' && (
-        <SinkingFundTemplates
-          locale={locale}
-          hideAmounts={hideAmounts}
-          onSelectTemplate={openTemplateModal}
-        />
+        <div className="space-y-2">
+          <button
+            type="button"
+            onClick={() => setShowTemplates((v) => !v)}
+            aria-expanded={showTemplates}
+            className="flex min-h-[42px] w-full items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-left text-xs transition hover:border-[var(--primary-border)]"
+          >
+            <span className="flex min-w-0 items-center gap-2 font-bold text-[var(--foreground)]">
+              <Calendar className="h-3.5 w-3.5 shrink-0 text-[var(--primary)]" />
+              <span className="truncate">
+                {locale === 'en'
+                  ? 'Sinking Fund Templates (Lebaran, Tax, Service...)'
+                  : 'Template Target (Lebaran, STNK, Servis...)'}
+              </span>
+            </span>
+            <ChevronDown
+              className={`h-4 w-4 shrink-0 text-[var(--muted-foreground)] transition-transform ${
+                showTemplates ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+          {showTemplates && (
+            <SinkingFundTemplates
+              locale={locale}
+              hideAmounts={hideAmounts}
+              onSelectTemplate={openTemplateModal}
+            />
+          )}
+        </div>
       )}
 
       {isEmptyState ? (

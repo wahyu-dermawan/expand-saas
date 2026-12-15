@@ -2,8 +2,10 @@ import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowLeftRight,
   Banknote,
+  ChevronDown,
   ReceiptText,
   Search,
+  Shield,
   SlidersHorizontal,
   Trash2,
   Users,
@@ -61,6 +63,7 @@ export default function BerandaPage({
   const [selectedPocketId, setSelectedPocketId] = useState<string | null>(null)
   const [search, setSearch] = useState('')
   const [showFilter, setShowFilter] = useState(false)
+  const [showInsightsDrawer, setShowInsightsDrawer] = useState(false)
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all')
   const [catFilter, setCatFilter] = useState<string>('all')
   const [sortBy, setSortBy] = useState<SortOption>('newest')
@@ -253,14 +256,41 @@ export default function BerandaPage({
         </div>
 
         {scope === 'combined' && (
-          <p className="rounded-xl bg-[var(--rose-pale)] px-3 py-1.5 text-[11px] font-semibold text-[var(--ink-mid)]">
+          <p className="rounded-xl bg-[var(--muted)] px-3 py-1.5 text-[11px] font-semibold text-[var(--muted-foreground)]">
             {t.combinedHint}
           </p>
         )}
+
+        {/* Calm 1-Line Freedom Runway & Reflection Toggle (Progressive Disclosure) */}
+        <button
+          type="button"
+          onClick={() => setShowInsightsDrawer((v) => !v)}
+          aria-expanded={showInsightsDrawer}
+          className="flex min-h-[38px] w-full items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-left text-xs transition hover:border-[var(--primary-border)]"
+        >
+          <span className="flex min-w-0 items-center gap-2 font-bold text-[var(--foreground)]">
+            <Shield className="h-3.5 w-3.5 shrink-0 text-[var(--primary)]" />
+            <span className="truncate">
+              {runway.runwayMonths !== null
+                ? locale === 'en'
+                  ? `Freedom Runway: ${runway.runwayMonths.toFixed(1)} mo safe`
+                  : `Dana Darurat: ${runway.runwayMonths.toFixed(1).replace('.', ',')} bln aman`
+                : locale === 'en'
+                  ? 'Freedom Runway · Tap to view'
+                  : 'Freedom Runway · Ketuk lihat'}
+            </span>
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-[var(--primary)]">
+            <span>{showInsightsDrawer ? (locale === 'en' ? 'Hide' : 'Tutup') : (locale === 'en' ? 'Details' : 'Detail')}</span>
+            <ChevronDown
+              className={`h-3.5 w-3.5 transition-transform ${showInsightsDrawer ? 'rotate-180' : ''}`}
+            />
+          </span>
+        </button>
       </section>
 
-      {/* F3: Payday Window Banner or Always-Accessible Ritual Gajian Button */}
-      {showPaydayBanner ? (
+      {/* F3: Payday Window Banner (shown ONLY during 25th–1st payday window when not yet done) */}
+      {showPaydayBanner && (
         <section
           aria-label={t.ritualTitle}
           className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--primary-border)] bg-[var(--primary-soft)] px-3.5 py-3"
@@ -283,42 +313,20 @@ export default function BerandaPage({
             </button>
           )}
         </section>
-      ) : (
-        onOpenRitualGajian &&
-        scope !== 'partner' && (
-          <button
-            type="button"
-            onClick={onOpenRitualGajian}
-            className="flex min-h-[44px] w-full items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-left shadow-[var(--shadow-card)] hover:border-[var(--primary-border)] transition"
-          >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--primary-soft)] text-[var(--primary)]">
-                <Banknote className="h-4 w-4" strokeWidth={1.85} />
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs font-extrabold text-[var(--foreground)]">{t.ritualTitle}</p>
-                <p className="truncate text-[11px] font-medium text-[var(--muted-foreground)]">
-                  {t.ritualSubtitle}
-                </p>
-              </div>
-            </div>
-            <span className="shrink-0 rounded-full bg-[var(--primary-soft)] px-2.5 py-1 text-[11px] font-extrabold text-[var(--primary)]">
-              {t.ritualBannerCta}
-            </span>
-          </button>
-        )
       )}
 
-      {/* F1: Freedom Runway Card */}
-      <FreedomRunwayCard runway={runway} hideAmounts={hideAmounts} locale={locale} />
-
-      {/* F6: Private Monthly Reflection Insight Card (Self Scope Only) */}
-      {scope === 'self' && reflectionInsight && reflectionInsight.taggedCount > 0 && (
-        <ReflectionInsightCard
-          insight={reflectionInsight}
-          hideAmounts={hideAmounts}
-          locale={locale}
-        />
+      {/* Expandable Freedom Runway + Private Reflection Detail */}
+      {showInsightsDrawer && (
+        <div className="space-y-3">
+          <FreedomRunwayCard runway={runway} hideAmounts={hideAmounts} locale={locale} />
+          {scope === 'self' && reflectionInsight && reflectionInsight.taggedCount > 0 && (
+            <ReflectionInsightCard
+              insight={reflectionInsight}
+              hideAmounts={hideAmounts}
+              locale={locale}
+            />
+          )}
+        </div>
       )}
 
       {/* Horizontal Pocket Quick-Filter Pills */}

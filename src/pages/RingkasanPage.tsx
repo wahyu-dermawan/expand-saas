@@ -3,11 +3,18 @@ import { ChevronRight, Download, Lock, TrendingDown, TrendingUp, X } from 'lucid
 import toast from 'react-hot-toast'
 import * as XLSX from 'xlsx'
 import EntityIcon from '../components/EntityIcon'
+import FreedomRunwayCard from '../components/FreedomRunwayCard'
 import MoneyDateCard from '../components/MoneyDateCard'
+import ReflectionInsightCard from '../components/ReflectionInsightCard'
 import SavingsCompoundingCard from '../components/SavingsCompoundingCard'
 import { formatCompactIdr, formatIdr } from '../lib/currency'
 import { formatDateGroupLabel, formatMonthLabel, getMonthKey } from '../lib/date'
-import { computeMoneyDateRecap, computeSavingsRate } from '../lib/financialCraft'
+import {
+  computeFreedomRunway,
+  computeMoneyDateRecap,
+  computeReflectionInsight,
+  computeSavingsRate,
+} from '../lib/financialCraft'
 import { ALL_DEFAULT_CATEGORIES, getCategoryLabel } from '../lib/i18n'
 import { filterPocketsByScope } from '../lib/pocketMath'
 import { isProActive } from '../services/billingService'
@@ -26,6 +33,7 @@ interface RingkasanPageProps {
   onOpenUpgrade: () => void
   onCreatePrivateJajan?: () => void
   onGoToPockets?: () => void
+  initialSectionTab?: 'grafik' | 'insight'
 }
 
 type ViewMode = 'monthly' | 'yearly'
@@ -59,12 +67,14 @@ export default function RingkasanPage({
   onOpenUpgrade,
   onCreatePrivateJajan,
   onGoToPockets,
+  initialSectionTab = 'grafik',
 }: RingkasanPageProps) {
   const isEn = locale === 'en'
   const hasPro = isProActive(user)
   const monthKey = getMonthKey(viewYear, viewMonth)
 
   const [viewMode, setViewMode] = useState<ViewMode>('monthly')
+  const [sectionTab, setSectionTab] = useState<'grafik' | 'insight'>(initialSectionTab)
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null)
 
   // Reset selected category drilldown whenever scope, date, or view mode changes
@@ -410,10 +420,91 @@ export default function RingkasanPage({
   const spendMom = renderMoMDelta(totalSpend, prevMonthInfo.prevSpend, 'expense')
   const incomeMom = renderMoMDelta(monthIncome, prevMonthInfo.prevIncome, 'income')
 
+  const runway = useMemo(
+    () =>
+      computeFreedomRunway({
+        pockets,
+        transactions,
+        scope,
+        monthKey,
+        currentUid: user.uid,
+      }),
+    [pockets, transactions, scope, monthKey, user.uid],
+  )
+
+  const reflectionInsight = useMemo(
+    () =>
+      scope === 'self'
+        ? computeReflectionInsight({
+            transactions,
+            monthKey,
+            currentUid: user.uid,
+            avgMonthlySpend: runway.avgMonthlySpend,
+          })
+        : null,
+    [scope, transactions, monthKey, user.uid, runway.avgMonthlySpend],
+  )
+
   return (
     <div className="space-y-4">
-      {/* Monthly vs 12-Month Yearly Toggle */}
-      <div className="flex rounded-2xl border border-[var(--border)] bg-[var(--rose-pale)] p-1">
+      {/* Clean 2-Tab Sub-Navigation: Grafik (Charts) vs Insight (Psychology of Money) */}
+      <div className="flex rounded-xl border border-[var(--border)] bg-[var(--muted)] p-1">
+        <button
+          type="button"
+          onClick={() => setSectionTab('grafik')}
+          className={`min-h-[40px] flex-1 rounded-lg px-3 text-xs font-bold transition ${
+            sectionTab === 'grafik'
+              ? 'bg-[var(--surface)] text-[var(--primary)] shadow-2xs'
+              : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+          }`}
+        >
+          {isEn ? 'Charts & Categories' : 'Grafik & Kategori'}
+        </button>
+        <button
+          type="button"
+          onClick={() => setSectionTab('insight')}
+          className={`min-h-[40px] flex-1 rounded-lg px-3 text-xs font-bold transition ${
+            sectionTab === 'insight'
+              ? 'bg-[var(--surface)] text-[var(--primary)] shadow-2xs'
+              : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+          }`}
+        >
+          {isEn ? 'Insights & Goals' : 'Insight & Target'}
+        </button>
+      </div>
+
+      {sectionTab === 'insight' ? (
+        <div className="space-y-4">
+          <FreedomRunwayCard runway={runway} hideAmounts={hideAmounts} locale={locale} />
+          <SavingsCompoundingCard
+            savingsRate={savingsRate}
+            monthlyNetSavingsForCompounding={monthlyNetSavingsForCompounding}
+            isYearly={viewMode === 'yearly'}
+            hideAmounts={hideAmounts}
+            locale={locale}
+          />
+          {scope === 'self' && reflectionInsight && reflectionInsight.taggedCount > 0 && (
+            <ReflectionInsightCard
+              insight={reflectionInsight}
+              hideAmounts={hideAmounts}
+              locale={locale}
+            />
+          )}
+          {showMoneyDate && moneyDateRecap && (
+            <MoneyDateCard
+              recap={moneyDateRecap}
+              allCategories={allCategories}
+              hideAmounts={hideAmounts}
+              locale={locale}
+              onCreatePrivateJajan={onCreatePrivateJajan}
+              onGoToPockets={onGoToPockets}
+            />
+          )}
+        </div>
+      ) : (
+        <>
+          {/* Monthly vs 12-Month Yearly Toggle */}
+          <div className="flex rounded-xl border border-[var(--border)] bg-[var(--muted)] p-1">
         <button
           type="button"
           onClick={() => setViewMode('monthly')}
@@ -653,27 +744,6 @@ export default function RingkasanPage({
                     : 'Catat pengeluaran atau pemasukan lewat tombol + di bawah untuk melihat grafik & kategori.'}
               </p>
             </section>
-          )}
-
-          {/* F4: Savings Rate + "Kalau Konsisten" Compounding Preview */}
-          <SavingsCompoundingCard
-            savingsRate={savingsRate}
-            monthlyNetSavingsForCompounding={monthlyNetSavingsForCompounding}
-            isYearly={viewMode === 'yearly'}
-            hideAmounts={hideAmounts}
-            locale={locale}
-          />
-
-          {/* F7: Monthly "5-Minute Money Date" Recap (Couple Mode) */}
-          {showMoneyDate && moneyDateRecap && (
-            <MoneyDateCard
-              recap={moneyDateRecap}
-              allCategories={allCategories}
-              hideAmounts={hideAmounts}
-              locale={locale}
-              onCreatePrivateJajan={onCreatePrivateJajan}
-              onGoToPockets={onGoToPockets}
-            />
           )}
         </>
       )}
@@ -984,6 +1054,8 @@ export default function RingkasanPage({
             </button>
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   )

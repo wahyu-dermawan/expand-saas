@@ -341,6 +341,7 @@ describe('Adversarial Probes: F4 Savings Rate & Compounding', () => {
             hideAmounts: false,
             locale: 'id',
             onOpenUpgrade: () => undefined,
+            initialSectionTab: 'insight',
           }),
         )
         expect(html).toContain('Savings Rate')
@@ -610,6 +611,7 @@ describe('Adversarial Probes: SSR Rendering & R2 Design Token Scan', () => {
         hideAmounts: true,
         locale: 'en',
         onOpenUpgrade: () => undefined,
+        initialSectionTab: 'insight',
       }),
     )
     expect(ringHtml).toContain('5-Minute Money Date')
