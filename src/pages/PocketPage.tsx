@@ -15,7 +15,7 @@ import {
 import { COPY } from '../lib/i18n'
 import { computePocketMetrics, filterPocketsByScope } from '../lib/pocketMath'
 import { canCreatePocket, isProActive, TIER_LIMITS } from '../services/billingService'
-import type { PocketEditableFields } from '../services/firestoreService'
+import type { PocketEditableFields } from '../services/supabaseDataService'
 import type {
   CoupleScope,
   Locale,

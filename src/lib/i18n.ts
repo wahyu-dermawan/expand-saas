@@ -73,7 +73,7 @@ export const COPY = {
     yesterday: 'Kemarin',
     noTransactions: 'Belum ada transaksi bulan ini',
     tapPlusHint: 'Ketuk + di bawah untuk catat dalam 5 detik',
-    demoBanner: 'Mode Preview Lokal — Isi .env Firebase untuk sinkron cloud',
+    demoBanner: 'Mode Preview Lokal — Isi .env Supabase untuk sinkron cloud',
     upgradeBanner: '1 Pro berlaku untuk berdua (Kamu & Pasangan)',
     // F1: Freedom Runway
     runwayTitle: 'Freedom Runway',
@@ -178,7 +178,7 @@ export const COPY = {
     yesterday: 'Yesterday',
     noTransactions: 'No transactions this month yet',
     tapPlusHint: 'Tap + below to log in under 5 seconds',
-    demoBanner: 'Local Preview Mode — Add Firebase .env for cloud sync',
+    demoBanner: 'Local Preview Mode — Add Supabase .env for cloud sync',
     upgradeBanner: '1 Pro covers both accounts (You & Partner)',
     // F1: Freedom Runway
     runwayTitle: 'Freedom Runway',

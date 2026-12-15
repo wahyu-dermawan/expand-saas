@@ -18,6 +18,11 @@ import {
   type LaunchConfigResponse,
 } from '../lib/billingUtils.js'
 import { getAdminAuth, getAdminDb } from '../lib/firebaseAdmin.js'
+import { getSupabaseAdmin, isSupabaseAdminConfigured } from '../lib/supabaseAdmin.js'
+import {
+  getLaunchConfigSupabase,
+  processMayarWebhookSupabase,
+} from './supabaseBillingHandlers.js'
 import {
   applyCors,
   getHeader,
@@ -464,6 +469,11 @@ export async function handleGetLaunchConfig(
   try {
     if (applyCors(req, res)) return
     requireMethod(req, 'GET')
+    if (!deps?.db && isSupabaseAdminConfigured()) {
+      const config = await getLaunchConfigSupabase(getSupabaseAdmin())
+      sendJson(res, 200, config)
+      return
+    }
     const db = asAdminDb(deps?.db) ?? ((await getAdminDb()) as unknown as AdminDbLike)
     const config = await getLaunchConfig(db)
     sendJson(res, 200, config)
@@ -496,6 +506,15 @@ export async function handleMayarWebhook(
     }
 
     const payload = parseJsonBody<Record<string, unknown>>(req)
+    if (!deps?.db && isSupabaseAdminConfigured()) {
+      const result = await processMayarWebhookSupabase({
+        client: getSupabaseAdmin(),
+        payload,
+        now: deps?.now?.(),
+      })
+      sendJson(res, 200, result)
+      return
+    }
     const db = asAdminDb(deps?.db) ?? ((await getAdminDb()) as unknown as AdminDbLike)
     const auth =
       (deps?.auth as AdminAuthLike | undefined) ??

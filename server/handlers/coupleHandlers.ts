@@ -9,6 +9,16 @@ import {
 import { getOwnActivePro, getWibYear } from '../lib/billingUtils.js'
 import { getAdminDb, verifyBearerToken } from '../lib/firebaseAdmin.js'
 import {
+  getSupabaseAdmin,
+  isSupabaseAdminConfigured,
+  verifySupabaseBearerToken,
+} from '../lib/supabaseAdmin.js'
+import {
+  acceptCoupleInviteSupabase,
+  createCoupleInviteSupabase,
+  unpairCoupleSupabase,
+} from './supabaseCoupleHandlers.js'
+import {
   applyCors,
   handleApiError,
   HttpError,
@@ -569,6 +579,20 @@ export async function handleCreateInvite(
   try {
     if (applyCors(req, res)) return
     requireMethod(req, 'POST')
+    if (!deps?.db && !deps?.auth && isSupabaseAdminConfigured()) {
+      const client = getSupabaseAdmin()
+      const caller = await verifySupabaseBearerToken(req, client)
+      parseJsonBody(req)
+      const result = await createCoupleInviteSupabase({
+        client,
+        uid: caller.uid,
+        callerName: caller.name,
+        callerEmail: caller.email,
+        now: deps?.now?.(),
+      })
+      sendJson(res, 200, result)
+      return
+    }
     const caller = await verifyBearerToken(req, deps?.auth)
     parseJsonBody(req)
     const db = asAdminDb(deps?.db) ?? ((await getAdminDb()) as unknown as AdminDbLike)
@@ -593,6 +617,21 @@ export async function handleAcceptInvite(
   try {
     if (applyCors(req, res)) return
     requireMethod(req, 'POST')
+    if (!deps?.db && !deps?.auth && isSupabaseAdminConfigured()) {
+      const client = getSupabaseAdmin()
+      const caller = await verifySupabaseBearerToken(req, client)
+      const body = parseJsonBody<{ code?: unknown }>(req)
+      const result = await acceptCoupleInviteSupabase({
+        client,
+        uid: caller.uid,
+        code: body.code,
+        callerName: caller.name,
+        callerEmail: caller.email,
+        now: deps?.now?.(),
+      })
+      sendJson(res, 200, result)
+      return
+    }
     const caller = await verifyBearerToken(req, deps?.auth)
     const body = parseJsonBody<{ code?: unknown }>(req)
     const db = asAdminDb(deps?.db) ?? ((await getAdminDb()) as unknown as AdminDbLike)
@@ -618,6 +657,18 @@ export async function handleUnpair(
   try {
     if (applyCors(req, res)) return
     requireMethod(req, 'POST')
+    if (!deps?.db && !deps?.auth && isSupabaseAdminConfigured()) {
+      const client = getSupabaseAdmin()
+      const caller = await verifySupabaseBearerToken(req, client)
+      parseJsonBody(req)
+      const result = await unpairCoupleSupabase({
+        client,
+        uid: caller.uid,
+        now: deps?.now?.(),
+      })
+      sendJson(res, 200, result)
+      return
+    }
     const caller = await verifyBearerToken(req, deps?.auth)
     parseJsonBody(req)
     const db = asAdminDb(deps?.db) ?? ((await getAdminDb()) as unknown as AdminDbLike)
